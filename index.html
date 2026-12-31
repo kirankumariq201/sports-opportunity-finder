@@ -801,7 +801,7 @@ const sportsIntro = (() => {
   } catch { /* The device setting still applies when storage is blocked. */ }
   if (!disabled()) intro.hidden = false;
   intro.addEventListener("animationend", event => {
-    if (event.target === intro) stop();
+    if (event.target === intro && ["clearIntro", "introSafety"].includes(event.animationName)) stop();
   });
   reduce.addEventListener("change", stop);
   for (const event of ["pointerdown", "keydown", "wheel", "pagehide"]) {
