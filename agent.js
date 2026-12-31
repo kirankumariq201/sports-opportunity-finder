@@ -56,7 +56,7 @@ function interpret(text, form = {}) {
   const limit = rawBudget === "" ? null : Number(rawBudget);
   const prefs = {
     sports: [...(form.sports || [])],
-    budget: Number.isFinite(limit) && limit >= 0 ? limit : null,
+    budget: Number.isFinite(limit) && limit > 0 ? limit : null,
     area: form.area || "", timing: form.timing || "", access: [...(form.access || [])]
   };
   const notes = [], parsed = [];
@@ -127,7 +127,7 @@ function interpret(text, form = {}) {
     const match = q.match(pattern);
     if (!match) continue;
     if (negated(match)) {
-      notes.push("Check the " + ACCESS[tag] + " filter. Your checkbox selection was kept.");
+      notes.push("'No " + ACCESS[tag].toLowerCase() + "' is not supported. Tick the box to require it. Your checkbox selection was kept.");
     } else {
       needs.add(tag);
       parsed.push(ACCESS[tag]);
@@ -205,6 +205,11 @@ function recommend(text, form, data = VENUES) {
   let matches = filterDirectory(current, data);
   const exactCount = matches.length;
   record("Filter directory", data.length, exactCount, "Checked all requested criteria.");
+  if (prefs.sports.length && !data.some(v => prefs.sports.includes(v.sport))) {
+    const emptyReason = explainEmpty(prefs, data);
+    record("Explain result", data.length, 0, emptyReason);
+    return { prefs, summary, notes, parsed, log, exactCount, count: 0, relaxed: [], results: [], emptyReason };
+  }
   const steps = [];
   if (prefs.area) steps.push(["All areas", { area: "" }]);
   if (prefs.budget > 0) {
