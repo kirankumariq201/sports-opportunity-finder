@@ -217,7 +217,7 @@ function rankSuitability(matches, originalPrefs) {
       differences.push("No " + originalPrefs.timing + " slot");
     }
     return { ...v, total, score: Math.round(total), parts, differences };
-  }).sort((a, b) => b.total - a.total || a.fee - b.fee || a.name.localeCompare(b.name)).slice(0, 3);
+  }).sort((a, b) => b.total - a.total || a.fee - b.fee || a.name.localeCompare(b.name));
 }
 
 function describe(prefs) {

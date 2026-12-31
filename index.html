@@ -1132,7 +1132,7 @@ function setupFinder() {
     "Use the filters or type a request. Recognised keywords take priority for sport, area, budget and time. Type two sports to allow either one. Access needs add to checked boxes.": ["ఫిల్టర్లు లేదా గుర్తించే పదాలు వాడండి. క్రీడ, ప్రాంతం, బడ్జెట్, సమయానికి టైప్ చేసిన మాటలకే ప్రాధాన్యం. రెండు క్రీడలు ఇస్తే ఏదైనా సరిపోతుంది. సదుపాయాలు కలుపుతాం.", "फ़िल्टर या सरल शब्द लिखें। खेल, इलाका, बजट और समय के लिए लिखे शब्द पहले आते हैं। दो खेल में से कोई एक चलेगा। सुविधाएँ जोड़ी जाती हैं।"],
     "2. Check every requirement": ["2. అన్ని అవసరాలు పరిశీలించండి", "2. सभी शर्तें जाँचें"],
     "When nothing fits, the finder tries all areas, then a 25% larger budget, then any time, then no budget cap. It stops at the first success. Sport and access needs stay fixed.": ["సరిపోలకపోతే అన్ని ప్రాంతాలు, 25% ఎక్కువ బడ్జెట్, ఏ సమయమైనా, చివరగా బడ్జెట్ పరిమితి లేకుండా ప్రయత్నిస్తాం. సరిపోలగానే ఆగుతాం. క్రీడ, సదుపాయాలు మార్చం.", "मेल न मिले तो सभी इलाके, 25% अधिक बजट, कोई भी समय और अंत में बिना बजट सीमा के कोशिश होती है। पहले मेल पर खोज रुकती है। खेल और सुविधाएँ तय रहती हैं।"],
-    "3. Compare the top three": ["3. మొదటి మూడింటిని పోల్చండి", "3. पहले तीन की तुलना करें"],
+    "3. Compare ranked programs": ["3. ర్యాంక్ చేసిన ప్రోగ్రామ్‌లను పోల్చండి", "3. रैंक किए गए कार्यक्रमों की तुलना करें"],
     "Monthly fee contributes up to 35 points, distance from town centre 30, beginner support 20 and preferred area 15. These weights are design choices. Open “Why this match” to check a score.": ["నెలవారీ ఫీజుకు 35, నగర కేంద్రం నుండి దూరానికి 30, కొత్తవారికి మద్దతుకు 20, ప్రాంతానికి 15 పాయింట్లు. ఇవి రూపకల్పనలో ఎంచుకున్నవి. వివరణకు “ఎందుకు సూచించాం” తెరవండి.", "मासिक शुल्क के 35, केंद्र से दूरी के 30, शुरुआती मदद के 20 और इलाके के 15 अंक हैं। ये चुने हुए भार हैं। विवरण के लिए “यह सुझाव क्यों” खोलें।"],
     "Distance from town centre affects ranking only. You cannot filter by travel radius.": ["నగర కేంద్రం నుండి దూరం ర్యాంకుకు మాత్రమే. దూరంతో వడపోత లేదు.", "शहर के केंद्र से दूरी केवल रैंकिंग के लिए है। दूरी का फ़िल्टर नहीं है।"],
     "The agent uses local keyword rules. Review the interpreted request above the results. No search text leaves this page.": ["ఏజెంట్ స్థానిక పద నియమాలు వాడుతుంది. ఫలితాల పైన అర్థం చేసుకున్న ఎంపికలు చూడండి. శోధన పేజీ దాటి వెళ్లదు.", "एजेंट स्थानीय शब्द नियम इस्तेमाल करता है। परिणामों के ऊपर समझी गई पसंद जाँचें। खोज इस पेज से बाहर नहीं जाती।"]};
@@ -1343,7 +1343,7 @@ function setupFinder() {
     return '<article class="card" aria-label="Rank ' + (i + 1) + ', ' + v.name + '">' +
       '<div class="picture ' + (positions[v.sport] ? v.sport.toLowerCase() : "genericSport") + '" style="--pos:' + (positions[v.sport] || "0% 0%") + '">' +
         (positions[v.sport] ? "" : '<div class="genericSportTitle">' + icon("sport") + '<span>' + v.sport + '</span></div>') +
-        '<span class="fit">' + icon("target") + v.score + '% match</span>' + saveButton(v) + '</div>' +
+        '<span class="fit">#' + (i + 1) + ' · ' + icon("target") + v.score + '% match</span>' + saveButton(v) + '</div>' +
       '<div class="cardBody"><div class="sportLabel">' + v.sport + '</div><h3>' + v.name + '</h3>' +
       row("pin", v.area + ' &nbsp;·&nbsp; ' + v.km + ' km from centre', "place") +
       '<div class="schedule">' + row("calendar", v.days) + row("time", slots(v)) + reasons.join("") + '</div>' +
@@ -1407,7 +1407,7 @@ function setupFinder() {
       '<div class="panel empty"><h3>No match in this directory</h3><p>' + emptyReason +
       '</p><button class="link" id="startOver">' + icon("back") + 'Start over</button></div>';
     byId("announcement").textContent = byId("heading").textContent + ". " +
-      (count ? byId("count").textContent + ". " + results.map(v => v.name).join(", ") : emptyReason) +
+      (count ? byId("count").textContent + ". " + (results[0] ? "Highest ranked: " + results[0].name : "") : emptyReason) +
       ". " + relaxed.join(". ");
     updateLog();
   }
@@ -1465,7 +1465,7 @@ function setupFinder() {
     '<p>This demo uses 206 fictional programs in Visakhapatnam. All fees, access features and distances are illustrative.</p>' +
     '<h3>1. Tell us what matters</h3><p>Use the filters or type a request. Recognised keywords take priority for sport, area, budget and time. Type two sports to allow either one. Access needs add to checked boxes.</p>' +
     '<h3>2. Check every requirement</h3><p>When nothing fits, the finder tries all areas, then a 25% larger budget, then any time, then no budget cap. It stops at the first success. Sport and access needs stay fixed.</p>' +
-    '<h3>3. Compare the top three</h3><p>Monthly fee contributes up to 35 points, distance from town centre 30, beginner support 20 and preferred area 15. These weights are design choices. Open “Why this match” to check a score.</p>' +
+    '<h3>3. Compare ranked programs</h3><p>Monthly fee contributes up to 35 points, distance from town centre 30, beginner support 20 and preferred area 15. These weights are design choices. Open “Why this match” to check a score.</p>' +
     '<p>Distance from town centre affects ranking only. You cannot filter by travel radius.</p>' +
     '<p>The agent uses local keyword rules. Review the interpreted request above the results. No search text leaves this page.</p>' +
     '<button class="link" id="replayIntro">' + icon("back") + 'Replay intro</button>');

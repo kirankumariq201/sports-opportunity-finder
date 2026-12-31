@@ -2,7 +2,7 @@
 
 **SPIRIT 2027 · PS015 · Sports & Fitness · Accessibility Improvement**
 
-A single, rule-based agent that helps a beginner compare sports programs by interests, monthly cost, neighbourhood, schedule and accessibility. The directory covers 50 sports and six Visakhapatnam areas. The agent searches 206 fictional programs and presents up to three recommendations.
+A single, rule-based agent that helps a beginner compare sports programs by interests, monthly cost, neighbourhood, schedule and accessibility. The directory covers 50 sports and six Visakhapatnam areas. The agent searches 206 fictional programs and presents every matching program in descending suitability order.
 
 [Live demo on Vercel](https://sports-opportunity-finder.vercel.app/)
 
@@ -68,7 +68,7 @@ These are the observed results of running the recommendation functions. Reset be
 | No exact result | Evening badminton, ₹1,000, Beach Road | 0 exact, then 2 outside the area. Ace Badminton Club 69 and Shuttle Grove 67 |
 | Accessibility | Swimming, wheelchair and accessible toilet | 3 exact. AquaWave Swim Club, Blue Lane Pool and Tidal Swim Centre |
 | Budget change | Evening badminton, ₹1,500 to ₹600 via the form | 3 exact matches became 1. Shuttle Grove at ₹550, score 76 |
-| Blank | No restrictions | 206 eligible, top 3 displayed.|
+| Blank | No restrictions | 206 eligible, all 206 ranked and displayed.|
 | Over budget | Badminton up to ₹500 | Cap raised to ₹625. Shuttle Grove is flagged ₹50 over budget |
 | Incompatible needs | Cricket with all three access needs | No recommendation. The required combination is unavailable |
 | Zero budget | Free, any sport | Palm Street Hoops and Harbour United |
