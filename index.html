@@ -88,6 +88,7 @@ input[type=checkbox]{margin:0;width:17px;height:17px;accent-color:var(--blue);cu
 #cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;align-items:stretch}
 .card{overflow:hidden;display:flex;flex-direction:column;min-width:0}
 .picture{height:clamp(128px,11.5vw,163px);position:relative;overflow:hidden;background:#dae2f3}
+.picture.genericSport{background:linear-gradient(135deg,#071c43,#2454a8)}.picture.genericSport:before{display:none}.genericSportTitle{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:white;font-weight:700;text-align:center;padding:28px}.genericSportTitle svg{width:38px;height:38px;color:#d3fa45}
 .picture:before{content:"";position:absolute;top:50%;left:50%;width:102%;aspect-ratio:1;transform:translate(-50%,-50%);background:var(--photos) var(--pos)/300% 200% no-repeat}
 .picture.football:before{transform:translate(-50%,-63%)}
 .picture.swimming:before{transform:translate(-50%,-58%)}
@@ -1126,7 +1127,7 @@ function setupFinder() {
     "Days are shown on each card. The time filter only checks morning, afternoon or evening.": ["కార్డుపై రోజులు ఉంటాయి. సమయం ఉదయం, మధ్యాహ్నం లేదా సాయంత్రం మాత్రమే.", "दिन कार्ड पर हैं। समय में सुबह, दोपहर या शाम देखी जाती है।"],
     "All your access requirements stayed in place.": ["అన్ని సదుపాయాల అవసరాలు అలాగే ఉంచాం.", "सभी ज़रूरी सुविधाएँ बरकरार रखी गईं।"],
     "or": ["లేదా", "या"],
-    "This demo uses 30 fictional programs in Visakhapatnam. All fees, access features and distances are illustrative.": ["విశాఖపట్నంలో 30 కల్పిత ప్రోగ్రామ్‌ల నమూనా ఇది. ఫీజులు, సదుపాయాలు, దూరాలు ఊహించినవి.", "इस डेमो में विशाखापत्तनम के 30 काल्पनिक कार्यक्रम हैं। शुल्क, सुविधाएँ और दूरियाँ उदाहरण हैं।"],
+    "This demo uses 206 fictional programs in Visakhapatnam. All fees, access features and distances are illustrative.": ["విశాఖపట్నంలో 206 కల్పిత ప్రోగ్రామ్‌ల నమూనా ఇది. ఫీజులు, సదుపాయాలు, దూరాలు ఊహించినవి.", "इस डेमो में विशाखापत्तनम के 206 काल्पनिक कार्यक्रम हैं। शुल्क, सुविधाएँ और दूरियाँ उदाहरण हैं।"],
     "1. Tell us what matters": ["1. మీ అవసరాలు చెప్పండి", "1. अपनी पसंद बताएँ"],
     "Use the filters or type a request. Recognised keywords take priority for sport, area, budget and time. Type two sports to allow either one. Access needs add to checked boxes.": ["ఫిల్టర్లు లేదా గుర్తించే పదాలు వాడండి. క్రీడ, ప్రాంతం, బడ్జెట్, సమయానికి టైప్ చేసిన మాటలకే ప్రాధాన్యం. రెండు క్రీడలు ఇస్తే ఏదైనా సరిపోతుంది. సదుపాయాలు కలుపుతాం.", "फ़िल्टर या सरल शब्द लिखें। खेल, इलाका, बजट और समय के लिए लिखे शब्द पहले आते हैं। दो खेल में से कोई एक चलेगा। सुविधाएँ जोड़ी जाती हैं।"],
     "2. Check every requirement": ["2. అన్ని అవసరాలు పరిశీలించండి", "2. सभी शर्तें जाँचें"],
@@ -1340,7 +1341,8 @@ function setupFinder() {
     ];
     if (!reasons.length) reasons.push(row("sport", "Experienced players"));
     return '<article class="card" aria-label="Rank ' + (i + 1) + ', ' + v.name + '">' +
-      '<div class="picture ' + v.sport.toLowerCase() + '" style="--pos:' + positions[v.sport] + '">' +
+      '<div class="picture ' + (positions[v.sport] ? v.sport.toLowerCase() : "genericSport") + '" style="--pos:' + (positions[v.sport] || "0% 0%") + '">' +
+        (positions[v.sport] ? "" : '<div class="genericSportTitle">' + icon("sport") + '<span>' + v.sport + '</span></div>') +
         '<span class="fit">' + icon("target") + v.score + '% match</span>' + saveButton(v) + '</div>' +
       '<div class="cardBody"><div class="sportLabel">' + v.sport + '</div><h3>' + v.name + '</h3>' +
       row("pin", v.area + ' &nbsp;·&nbsp; ' + v.km + ' km from centre', "place") +
@@ -1460,7 +1462,7 @@ function setupFinder() {
       btn.setAttribute("aria-pressed", String(saved.has(VENUES[btn.dataset.save].name))));
   }
   byId("helpBtn").onclick = () => show("How it works",
-    '<p>This demo uses 30 fictional programs in Visakhapatnam. All fees, access features and distances are illustrative.</p>' +
+    '<p>This demo uses 206 fictional programs in Visakhapatnam. All fees, access features and distances are illustrative.</p>' +
     '<h3>1. Tell us what matters</h3><p>Use the filters or type a request. Recognised keywords take priority for sport, area, budget and time. Type two sports to allow either one. Access needs add to checked boxes.</p>' +
     '<h3>2. Check every requirement</h3><p>When nothing fits, the finder tries all areas, then a 25% larger budget, then any time, then no budget cap. It stops at the first success. Sport and access needs stay fixed.</p>' +
     '<h3>3. Compare the top three</h3><p>Monthly fee contributes up to 35 points, distance from town centre 30, beginner support 20 and preferred area 15. These weights are design choices. Open “Why this match” to check a score.</p>' +

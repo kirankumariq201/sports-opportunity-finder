@@ -17,7 +17,51 @@ const sportWords = {
   Swimming: /\b(swim(?:ming)?|pool)\b/,
   Basketball: /\b(basketball|hoops)\b/,
   Cricket: /\bcricket\b/,
-  Tennis: /\btennis\b/
+  Tennis: /\btennis\b/,
+  "Rugby": /\brugby\b/,
+  "Archery": /\barchery\b/,
+  "Shooting": /\bshooting\b/,
+  "Running": /\brunning\b/,
+  "Volleyball": /\bvolleyball\b/,
+  "Table Tennis": /\btable[ -]tennis\b/,
+  "Hockey": /\bhockey\b/,
+  "Golf": /\bgolf\b/,
+  "Boxing": /\bboxing\b/,
+  "Kabaddi": /\bkabaddi\b/,
+  "Yoga": /\byoga\b/,
+  "Cycling": /\bcycling\b/,
+  "Athletics": /\bathletics\b/,
+  "Chess": /\bchess\b/,
+  "Squash": /\bsquash\b/,
+  "Pickleball": /\bpickleball\b/,
+  "Skating": /\bskating\b/,
+  "Wrestling": /\bwrestling\b/,
+  "Judo": /\bjudo\b/,
+  "Karate": /\bkarate\b/,
+  "Taekwondo": /\btaekwondo\b/,
+  "Fencing": /\bfencing\b/,
+  "Gymnastics": /\bgymnastics\b/,
+  "Weightlifting": /\bweightlifting\b/,
+  "Powerlifting": /\bpowerlifting\b/,
+  "Rowing": /\browing\b/,
+  "Canoeing": /\bcanoeing\b/,
+  "Kayaking": /\bkayaking\b/,
+  "Sailing": /\bsailing\b/,
+  "Surfing": /\bsurfing\b/,
+  "Handball": /\bhandball\b/,
+  "Netball": /\bnetball\b/,
+  "Baseball": /\bbaseball\b/,
+  "Softball": /\bsoftball\b/,
+  "Sepak Takraw": /\bsepak[ -]takraw\b/,
+  "Kho Kho": /\bkho[ -]kho\b/,
+  "Billiards": /\bbilliards\b/,
+  "Snooker": /\bsnooker\b/,
+  "Darts": /\bdarts\b/,
+  "Climbing": /\bclimbing\b/,
+  "Triathlon": /\btriathlon\b/,
+  "Equestrian": /\bequestrian\b/,
+  "Ultimate Frisbee": /\bultimate[ -]frisbee\b/,
+  "Disc Golf": /\bdisc[ -]golf\b/
 };
 const accessWords = {
   wheelchair: /\b(wheel\s*chair(?:s)?|step[ -]free|ramp(?:s)?)\b/,
@@ -72,10 +116,12 @@ function interpret(text, form = {}) {
   }
 
   // Avoid broadening a known but unavailable sport into all sports.
-  const unavailable = q.match(/\b(table tennis|volleyball|hockey|rugby|golf|archery|boxing|kabaddi|yoga|cycling|running|athletics|chess|squash|pickleball|skating)\b/);
+  const unavailable = q.match(/\b(ice hockey|water polo|curling|biathlon|skiing|snowboarding|luge|bobsleigh)\b/);
   if (unavailable && !negated(unavailable)) requested.push(titleCase(unavailable[0]));
   for (const [sport, pattern] of Object.entries(sportWords)) {
-    if (sport === "Tennis" && q.includes("table tennis")) continue;
+    if (sport === "Tennis" && /table[ -]tennis/.test(q)) continue;
+    if (sport === "Hockey" && q.includes("ice hockey")) continue;
+    if (sport === "Golf" && /disc[ -]golf/.test(q)) continue;
     read(sport, pattern, "sport", requested);
   }
   if (requested.length) {

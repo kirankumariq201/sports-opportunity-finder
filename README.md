@@ -2,7 +2,7 @@
 
 **SPIRIT 2027 · PS015 · Sports & Fitness · Accessibility Improvement**
 
-A single, rule-based agent that helps a beginner compare sports programs by interests, monthly cost, neighbourhood, schedule and accessibility. The directory covers six sports and six Visakhapatnam areas. The agent searches 30 fictional programs and presents up to three recommendations.
+A single, rule-based agent that helps a beginner compare sports programs by interests, monthly cost, neighbourhood, schedule and accessibility. The directory covers 50 sports and six Visakhapatnam areas. The agent searches 206 fictional programs and presents up to three recommendations.
 
 [Live demo on Vercel](https://sports-opportunity-finder.vercel.app/)
 
@@ -14,7 +14,7 @@ Vercel deploys the repository root from `main` as a static website. The page loa
 
 ## Guest profile
 
-The avatar at the right of the header opens guest settings. No account, login or cloud sync is involved. System follows device theme changes. Light and Dark override the device. Larger text enlarges interface text. The opening animation features six original SVG athletes around the edges of the screen. The 1.2-second sequence begins while the page loads and fades as soon as the browser finishes loading, so a fast connection may show only part of it. It never holds up search. Volleyball is an illustration only and is outside the six-sport directory.
+The avatar at the right of the header opens guest settings. No account, login or cloud sync is involved. System follows device theme changes. Light and Dark override the device. Larger text enlarges interface text. The opening animation features six original SVG athletes around the edges of the screen. The full intro replays after page load. Volleyball is included in the expanded directory.
 
 Use **How it works → Replay intro** or the [full intro preview](https://sports-opportunity-finder.vercel.app/?intro=play) to see all six moves with a brief pause for reading. A tap, scroll or keypress dismisses the intro. The app’s Reduce motion setting and the device motion preference each skip it, including the preview.
 
@@ -68,18 +68,20 @@ These are the observed results of running the recommendation functions. Reset be
 | No exact result | Evening badminton, ₹1,000, Beach Road | 0 exact, then 2 outside the area. Ace Badminton Club 69 and Shuttle Grove 67 |
 | Accessibility | Swimming, wheelchair and accessible toilet | 3 exact. AquaWave Swim Club, Blue Lane Pool and Tidal Swim Centre |
 | Budget change | Evening badminton, ₹1,500 to ₹600 via the form | 3 exact matches became 1. Shuttle Grove at ₹550, score 76 |
-| Blank | No restrictions | 30 eligible, top 3 displayed. Ace Badminton Club 98, Kickoff Football Turf 97, AquaWave Swim Club 96 |
+| Blank | No restrictions | 206 eligible, top 3 displayed.|
 | Over budget | Badminton up to ₹500 | Cap raised to ₹625. Shuttle Grove is flagged ₹50 over budget |
 | Incompatible needs | Cricket with all three access needs | No recommendation. The required combination is unavailable |
 | Zero budget | Free, any sport | Palm Street Hoops and Harbour United |
-| Distance alone | Under 5 km | No budget cap. 30 eligible and a distance notice |
+| Distance alone | Under 5 km | No budget cap. 206 eligible and a distance notice |
 | Distance with price | Swimming under 5.5 km, budget ₹800 | ₹800 cap. Blue Lane Pool and Dolphin Swim School |
 
 ## Data sources and limitations
 
-- The 30 records were created specifically for this demonstration. Visakhapatnam area names provide context. Venues, schedules, distances, access features and fees are synthetic. No personal data, real facility records or external data feeds are used.
+- The 206 records were created specifically for this demonstration. Visakhapatnam area names provide context. Venues, schedules, distances, access features and fees are synthetic. No personal data, real facility records or external data feeds are used.
 - The sports photography and banner are AI-generated illustrations. They do not depict verified venues. DM Sans is embedded under the SIL Open Font License 1.1, included in the HTML.
 - The interpreter uses keyword rules. It handles common phrasing and aliases, with limited negation support. It can miss typos, unsupported sports, complex requests or unrecognised needs. Use the structured fields for precision.
 - One area and one time period are supported per search. Days are shown for comparison. Listed slots apply on every listed day.
 - **Distance filtering is unavailable.** Distance from town centre affects suitability ranking only. A phrase like “under 5 km” leaves the monthly budget unchanged. The app shows a notice and can still recommend programs beyond that radius. It does not track the user’s location.
 - Wheelchair access is a catalog tag. It does not certify access to specific equipment or a pool. Real-world use would require verified facilities, current schedules and more detailed accessibility information.
+
+The expanded catalog adds four synthetic programs per new sport; new sport cards use a labelled generic graphic. Shooting denotes supervised sporting target practice only; no real facility is represented.

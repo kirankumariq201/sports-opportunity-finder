@@ -74,3 +74,14 @@ const VENUES = [
   venue("Spin Serve Academy", "Tennis", 2400, "Siripuram", 3.3, "Tue to Sat",
     ["morning", "evening"], ["wheelchair", "accessible-toilet", "parking"], false)
 ];
+
+// Synthetic expansion: four illustrative programs per additional discipline.
+const EXTRA_SPORTS = ["Rugby","Archery","Shooting","Running","Volleyball","Table Tennis","Hockey","Golf","Boxing","Kabaddi","Yoga","Cycling","Athletics","Chess","Squash","Pickleball","Skating","Wrestling","Judo","Karate","Taekwondo","Fencing","Gymnastics","Weightlifting","Powerlifting","Rowing","Canoeing","Kayaking","Sailing","Surfing","Handball","Netball","Baseball","Softball","Sepak Takraw","Kho Kho","Billiards","Snooker","Darts","Climbing","Triathlon","Equestrian","Ultimate Frisbee","Disc Golf"];
+const demoAreas = [["Dwaraka Nagar",1.5],["MVP Colony",5.5],["Siripuram",3.5],["Gajuwaka",13],["Madhurawada",16],["Beach Road",4]];
+EXTRA_SPORTS.forEach((sport,i) => {
+  ["Community Sessions","Beginner Club","Training Centre","Weekend Program"].forEach((label,j) => {
+    const [area,km] = demoAreas[(i+j)%demoAreas.length];
+    const fee = j===0 && i%4===0 && !["Shooting","Equestrian"].includes(sport) ? 0 : [400,750,1200,900][j]+(i%5)*100;
+    VENUES.push(venue("Demo "+sport+" "+label,sport,fee,area,km,["Sat, Sun","Mon, Wed, Fri","Tue, Thu, Sat","Sat, Sun"][j],[["morning"],["evening"],["afternoon","evening"],["morning","afternoon"]][j],[["parking"],["wheelchair","parking"],["wheelchair","accessible-toilet","parking"],["accessible-toilet"]][j],j!==2));
+  });
+});
