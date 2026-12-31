@@ -1,1 +1,71 @@
-# sports-opportunity-finder
+# Sports Opportunity Finder
+
+**SPIRIT 2027 · PS015 · Sports & Fitness · Accessibility Improvement**
+
+A single, rule-based agent that helps a beginner compare sports programs by interests, monthly cost, neighbourhood, schedule and accessibility. The directory covers six sports and six Visakhapatnam areas. The agent searches 30 fictional programs and presents up to three recommendations.
+
+[GitHub Pages demo](https://kirankumariq201.github.io/sports-opportunity-finder/)
+
+## Run it
+
+Download the repository, extract it and open `index.html` in a modern browser. Keep both JavaScript files beside the HTML file. No package installation, API key, backend, framework or build step is needed. To serve it locally, run `python -m http.server 8000` from the project folder and open <http://localhost:8000/>.
+
+For GitHub Pages, open **Settings → Pages → Build and deployment**, select **Deploy from a branch**, choose **main** and **/ (root)**, and save. Wait for **pages build and deployment** under Actions to finish.
+
+## Try the agent
+
+1. Enter **Badminton under ₹1,000 in the evening**. Two programs match.
+2. Choose **Beach Road**. No exact result exists, so the agent expands the area and shows the two alternatives. Open **Agent log** to see each pass.
+3. Reset and enter **Cricket with wheelchair access, accessible toilet and parking**. No cricket program offers all three features. The agent explains why and keeps every access requirement.
+4. Reset and select **Swimming** with **Wheelchair access** and **Accessible toilet**. Check **Why this match** for the feature list and score.
+
+## How it works
+
+| File | Responsibility |
+| --- | --- |
+| `index.html` | Responsive interface, native form controls, dialogs, embedded artwork, styles and fonts |
+| `data.js` | Structured catalog with monthly INR fees, distance from town centre, days, time slots, beginner status and access tags |
+| `agent.js` | Interpretation, action selection, filtering, ranking, explanations, log and UI events |
+| `README.md` | Setup, decisions, test examples and limitations |
+
+**Interpret.** The agent reads the form, then applies recognised English keywords. Sport, area, time and budget in text take precedence for those fields. Multiple sports in text mean any of those sports. Access keywords turn on the corresponding requirements without dropping other checked needs. Negated access phrases leave the checkbox in control. Review the interpreted criteria above the cards, or choose **Use filters only** to remove the text.
+
+**Tool 1 · filterDirectory.** Match a selected sport, monthly fee at or below the limit, area, time slot and every requested access tag. Empty fields are unrestricted. A zero budget means free programs only in the strict search.
+
+**Action selection.** If no program matches, retry the full directory cumulatively. First allow all areas, then raise the cap by 25%, then allow all times, then remove the budget cap. Skip steps with no effect and stop on the first success. Sport and accessibility stay fixed throughout. If nothing qualifies, explain the unavailable sport, missing feature or unavailable combination. A paid alternative to a free request is marked over budget.
+
+**Tool 2 · rankSuitability.** Score the first nonempty pool against the original preferences. The weights are adjustable design choices chosen for this demo. Scores indicate relative suitability on a 100-point scale and are displayed as percentages. They have no statistical confidence interpretation.
+
+| Factor | Max | Rule |
+| --- | ---: | --- |
+| Budget | 35 | `35 × max(0, 1 − fee / (2 × budget))`. Free programs or an empty budget receive 35. A paid program against a zero cap receives 0. |
+| Distance | 30 | `30 × max(0, 1 − km / 20)` |
+| Beginner support | 20 | 20 when beginner friendly |
+| Preferred area | 15 | 15 for the selected area or when no area was chosen |
+
+Sort by full-precision total, then lower fee, then venue name. Return at most three. Round only for display. Cards flag individual mismatches even when multiple constraints were relaxed. A wider search never runs just to fill empty places.
+
+**Log and updates.** Every edit replaces the current run. Each step reports local time, input count, output count and a reason. Interpretation converts one request to one preference set. Each filter inspects the directory again. Ranking reduces the successful pool to at most three. No user search text is sent to a server or persisted by the program. Bookmarks store only fictional venue names in this browser, with an in-memory fallback.
+
+## Reproducible checks
+
+These are the observed results of running the recommendation functions. Reset between rows except for the budget change.
+
+| Scenario | Input | Observed result |
+| --- | --- | --- |
+| Normal search | Evening badminton, ₹1,500 | 3 exact matches. Ace Badminton Club 89, Shuttle Grove 85, Bluebird Courts 59 |
+| No exact result | Evening badminton, ₹1,000, Beach Road | 0 exact, then 2 outside the area. Ace Badminton Club 69 and Shuttle Grove 67 |
+| Accessibility | Swimming, wheelchair and accessible toilet | 3 exact. AquaWave Swim Club, Blue Lane Pool and Tidal Swim Centre |
+| Budget change | Evening badminton, ₹1,500 to ₹600 via the form | 3 exact matches became 1. Shuttle Grove at ₹550, score 76 |
+| Blank | No restrictions | 30 eligible, top 3 displayed. Ace Badminton Club 98, Kickoff Football Turf 97, AquaWave Swim Club 96 |
+| Over budget | Badminton up to ₹500 | Cap raised to ₹625. Shuttle Grove is flagged ₹50 over budget |
+| Incompatible needs | Cricket with all three access needs | No recommendation. The required combination is unavailable |
+| Zero budget | Free, any sport | Palm Street Hoops and Harbour United |
+
+## Data sources and limitations
+
+- The 30 records were created specifically for this demonstration. Visakhapatnam area names provide context. Venues, schedules, distances, access features and fees are synthetic. No personal data, real facility records or external data feeds are used.
+- The sports photography and banner are AI-generated illustrations. They do not depict verified venues. DM Sans is embedded under the SIL Open Font License 1.1, included in the HTML.
+- The interpreter uses keyword rules. It handles common phrasing and aliases, with limited negation support. It can miss typos, unsupported sports, complex requests or unrecognised needs. Use the structured fields for precision.
+- One area and one time period are supported per search. Days are shown for comparison. Listed slots apply on every listed day. Distance is measured from a fictional town-centre reference point, independent of the user's location.
+- Wheelchair access is a catalog tag. It does not certify access to specific equipment or a pool. Real-world use would require verified facilities, current schedules and more detailed accessibility information.
