@@ -14,7 +14,9 @@ Vercel deploys the repository root from `main` as a static website. The page loa
 
 ## Guest profile
 
-The avatar at the right of the header opens guest settings. No account, login or cloud sync is involved. System follows device theme changes. Light and Dark override the device. Larger text enlarges interface text. Reduce motion or the device motion preference skips the 720 ms logo animation. The animation never blocks search.
+The avatar at the right of the header opens guest settings. No account, login or cloud sync is involved. System follows device theme changes. Light and Dark override the device. Larger text enlarges interface text. The opening animation features six original SVG athletes around the edges of the screen. The 1.2-second sequence begins while the page loads and fades as soon as the browser finishes loading, so a fast connection may show only part of it. It never holds up search. Volleyball is an illustration only and is outside the six-sport directory.
+
+Use **How it works → Replay intro** or the [full intro preview](https://sports-opportunity-finder.vercel.app/?intro=play) to see all six moves with a brief pause for reading. A tap, scroll or keypress dismisses the intro. The app’s Reduce motion setting and the device motion preference each skip it, including the preview.
 
 - English, తెలుగు and हिन्दी are available. Names of programs and areas remain in English. Free text uses a limited list of common sports, times, rupee amounts and access terms in these languages. Use the filters for precise requests. Uncommon phrases and some diagnostic messages may remain in English.
 - History keeps up to ten distinct sets of interpreted preferences, including accessibility requirements. Submit a search, choose a suggestion, commit a filter change or view a score to add one. Typing alone in the search box does not add entries. Choose an entry to rerun it with the original constraints.
