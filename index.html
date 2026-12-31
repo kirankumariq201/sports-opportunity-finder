@@ -10,9 +10,9 @@
 <style>
 :root{--navy:#0c1933;--blue:#214fec;--slate:#516078;--muted:#657289;--line:#e1e6ef;--lime:#d3fa45;--green:#0e7351;--shadow:0px 2px 5px #192a4f06}
 *{box-sizing:border-box}
-body{margin:0;color:var(--navy);background:#f5f7fb;font:15px/1.45 "DM Sans",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;color:var(--navy);background:#f5f7fb;font:0.9375rem/1.45 "DM Sans",Arial,sans-serif;-webkit-font-smoothing:antialiased}
 h1,h2,h3,p,ol,fieldset{margin:0}
-h2{font-size:23px;letter-spacing:-.8px;line-height:1.2}
+h2{font-size:1.4375rem;letter-spacing:-.8px;line-height:1.2}
 button,input,select{color:inherit;font:inherit;min-width:0;background:none;border:none;padding:0}
 button,select,summary,label:has(input){cursor:pointer}
 button,.ic,.brand,.nav,.nav>*,.filterHead,.resultHead,.field,.filterHead h2,summary,.dialogTop{display:flex;align-items:center}
@@ -26,13 +26,13 @@ button:focus-visible,summary:focus-visible,a:focus-visible,input[type=checkbox]:
 .skip:focus{position:absolute;top:5px;left:5px;background:#fff;padding:10px;z-index:9}
 .wrap{width:min(92%,1240px);margin:auto}
 header{background:white;border-bottom:1px solid var(--line)}
-.nav{height:73px;gap:28px;font-size:14px}
-.brand{margin-right:auto;gap:11px;font-size:22px;letter-spacing:-.95px;font-weight:700;line-height:1.1}
+.nav{height:73px;gap:28px;font-size:0.875rem}
+.brand{margin-right:auto;gap:11px;font-size:1.375rem;letter-spacing:-.95px;font-weight:700;line-height:1.1}
 .brand svg{width:40px;flex:none}
 .city{gap:7px;font-weight:700;padding-right:26px;border-right:1px solid #dce1ea;color:#35445d}
 .city svg{color:var(--blue)}
 .nav button{min-height:42px}
-#savedCount{background:var(--blue);font-size:12px;color:white;min-width:19px;border-radius:10px;line-height:19px}
+#savedCount{background:var(--blue);font-size:0.75rem;color:white;min-width:19px;border-radius:10px;line-height:19px}
 .hero{position:relative;isolation:isolate;overflow:hidden;border-radius:20px;background:#03112a;color:white;margin:24px 0 28px;padding:31px 3.6% 32px}
 .heroArt{position:absolute;z-index:-1;right:0;top:0;bottom:0;width:65%;background:linear-gradient(90deg,#03112a 0%,transparent 23%),var(--hero) center right/cover no-repeat}
 .hero h1{font-size:clamp(46px,5vw,68px);font-weight:700;line-height:1.04;letter-spacing:-.057em;-webkit-text-stroke:1.1px}
@@ -40,28 +40,28 @@ header{background:white;border-bottom:1px solid var(--line)}
 #search{display:flex;align-items:center;gap:13px;background:white;color:var(--navy);width:48%;height:56px;border-radius:12px;padding:6px 6px 6px 18px;margin:21px 0 15px}
 #search:focus-within{outline:3px solid var(--lime);outline-offset:3px}
 #search>.ic{color:var(--blue);width:23px;height:23px}
-#search input{width:0;flex:1;outline:none;height:100%;font-size:16px;letter-spacing:-.15px}
+#search input{width:0;flex:1;outline:none;height:100%;font-size:1.0rem;letter-spacing:-.15px}
 input::placeholder{opacity:1;color:#637087}
 #search button[type=submit]{background:var(--lime);color:#08152c;border-radius:9px;width:50px;height:44px}
 #search button[type=submit]:hover{background:#bce534}
 #search button[type=submit] .ic{width:24px;height:24px;stroke-width:2.2}
 #clear{color:var(--slate);width:24px;height:40px}
 .samples{display:flex;gap:8px;flex-wrap:wrap}
-.samples button{border:1px solid #ffffff43;background:#ffffff0f;color:#f9fbff;font-weight:400;font-size:13px;line-height:1.2;min-height:32px;padding:6px 13px;border-radius:30px}
+.samples button{border:1px solid #ffffff43;background:#ffffff0f;color:#f9fbff;font-weight:400;font-size:0.8125rem;line-height:1.2;min-height:32px;padding:6px 13px;border-radius:30px}
 .samples button:hover,.samples button[aria-pressed=true]{color:var(--lime);border-color:var(--lime)}
 .workspace{display:grid;grid-template-columns:22% minmax(0,1fr);align-items:start;gap:2.1%}
 .panel,.card{background:#fff;border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}
 #sidebar{padding:21px 21px 19px}
 .filterHead,.resultHead,.dialogTop{justify-content:space-between}
 .filterHead{border-bottom:1px solid var(--line);padding-bottom:17px;margin-bottom:18px}
-.filterHead h2{font-size:20px;gap:9px;letter-spacing:-.65px}
+.filterHead h2{font-size:1.25rem;gap:9px;letter-spacing:-.65px}
 .filterHead h2 .ic,#toggleFilters .ic:first-child{width:21px;height:21px}
 #toggleFilters{display:none}
-.link{font-size:14px}
+.link{font-size:0.875rem}
 .link:hover{text-decoration:underline}
-#filters>label,legend{display:block;font-size:14px;font-weight:700;letter-spacing:-.1px;margin-bottom:7px;padding:0}
+#filters>label,legend{display:block;font-size:0.875rem;font-weight:700;letter-spacing:-.1px;margin-bottom:7px;padding:0}
 .field{border:1px solid #d8deea;border-radius:10px;position:relative;height:44px;margin-bottom:18px;color:#28374c}
-.field select,.field input{appearance:none;outline:none;border-radius:inherit;width:100%;height:100%;padding:0 32px 0 38px;font-size:14px}
+.field select,.field input{appearance:none;outline:none;border-radius:inherit;width:100%;height:100%;padding:0 32px 0 38px;font-size:0.875rem}
 .field input{padding-right:10px}
 .field:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px #2457ef20}
 .field .ic,.field span{position:absolute;left:12px;pointer-events:none;width:17px;text-align:center;color:var(--muted)}
@@ -69,20 +69,20 @@ input::placeholder{opacity:1;color:#637087}
 #budgetError{display:block;margin:-11px 0 12px;color:#9d241d}
 #filters fieldset{margin-top:23px;padding:0;border:0}
 #filters fieldset legend{margin:0 0 6px}
-#filters fieldset label{display:flex;align-items:center;font-size:14px;gap:10px;min-height:34px;color:#32425a}
+#filters fieldset label{display:flex;align-items:center;font-size:0.875rem;gap:10px;min-height:34px;color:#32425a}
 input[type=checkbox]{margin:0;width:17px;height:17px;accent-color:var(--blue);cursor:pointer}
 #results{outline:none}
 .resultHead{min-height:39px;gap:10px;margin-bottom:17px}
 .resultHead>div{display:flex;align-items:baseline;gap:12px}
-#count{font-size:14px;color:var(--slate)}
-#toLog{flex:none;border:1px solid #d7deeb;box-shadow:var(--shadow);font-size:14px;height:38px;padding:0 14px;border-radius:10px;background:white}
+#count{font-size:0.875rem;color:var(--slate)}
+#toLog{flex:none;border:1px solid #d7deeb;box-shadow:var(--shadow);font-size:0.875rem;height:38px;padding:0 14px;border-radius:10px;background:white}
 #toLog:hover{border-color:var(--blue)}
 .live{width:7px;height:7px;background:#14b579;box-shadow:0 0 0 3px #e3f8ef;border-radius:50%;margin-left:3px}
-#intent:not(:empty){display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:15px;font-size:13px;color:var(--slate)}
+#intent:not(:empty){display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:15px;font-size:0.8125rem;color:var(--slate)}
 #intent span{background:#e7edff;color:#163eaf;border-radius:7px;padding:5px 9px;font-weight:700}
 #intent b{margin-right:4px;color:#263653}
-#intent button{padding:5px;font-size:13px}
-.notice{background:#fff5e5;color:#814101;border:1px solid #f5deba;border-radius:10px;padding:12px 14px;margin-bottom:15px;font-size:14px;display:flex;align-items:start;gap:9px}
+#intent button{padding:5px;font-size:0.8125rem}
+.notice{background:#fff5e5;color:#814101;border:1px solid #f5deba;border-radius:10px;padding:12px 14px;margin-bottom:15px;font-size:0.875rem;display:flex;align-items:start;gap:9px}
 .notice .ic{margin-top:2px}
 .notice.neutral{color:#254274;background:#edf3ff;border-color:#d6e1fd}
 #cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;align-items:stretch}
@@ -95,49 +95,49 @@ input[type=checkbox]{margin:0;width:17px;height:17px;accent-color:var(--blue);cu
 .save{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;background:#fff;box-shadow:0 1px 6px #0002}
 .save[aria-pressed=true]{color:var(--blue)}
 .save[aria-pressed=true] svg{fill:currentColor}
-.fit{display:flex;align-items:center;gap:5px;position:absolute;top:13px;left:13px;background:var(--lime);color:#152410;font-weight:700;font-size:13px;letter-spacing:-.2px;line-height:1;border-radius:7px;padding:7px 10px}
+.fit{display:flex;align-items:center;gap:5px;position:absolute;top:13px;left:13px;background:var(--lime);color:#152410;font-weight:700;font-size:0.8125rem;letter-spacing:-.2px;line-height:1;border-radius:7px;padding:7px 10px}
 .fit .ic{width:16px;height:16px;stroke-width:2.3}
 .cardBody{padding:17px 18px 15px;display:flex;flex-direction:column;flex:1}
-.sportLabel{color:var(--blue);font-size:12px;font-weight:700;line-height:1.4;letter-spacing:1.3px;text-transform:uppercase}
+.sportLabel{color:var(--blue);font-size:0.75rem;font-weight:700;line-height:1.4;letter-spacing:1.3px;text-transform:uppercase}
 h3{font-size:clamp(18px,1.5vw,21px);line-height:1.22;letter-spacing:-.65px;margin:5px 0 7px;overflow-wrap:anywhere}
-.meta{display:flex;align-items:center;gap:8px;font-size:14px;color:#45536a;line-height:1.45}
+.meta{display:flex;align-items:center;gap:8px;font-size:0.875rem;color:#45536a;line-height:1.45}
 .meta .ic{width:17px;height:17px;color:#64748b}
-.place{gap:5px;color:#56647c;font-size:13px}
+.place{gap:5px;color:#56647c;font-size:0.8125rem}
 .place .ic{width:16px}
 .schedule{border-top:1px solid #e7ebf2;margin:16px 0 0;padding-top:14px;display:grid;gap:8px}
 .matched,.matched .ic{color:var(--green)}
 .diff,.diff .ic{color:#9b4900}
 .cardEnd{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;padding-top:18px;margin-top:auto}
-.price{font-size:13px;color:var(--slate);white-space:nowrap}
-.price strong{font-size:21px;color:var(--navy);letter-spacing:-.7px}
-.cardEnd button{font-size:13px;gap:4px;min-height:34px}
+.price{font-size:0.8125rem;color:var(--slate);white-space:nowrap}
+.price strong{font-size:1.3125rem;color:var(--navy);letter-spacing:-.7px}
+.cardEnd button{font-size:0.8125rem;gap:4px;min-height:34px}
 .cardEnd button .ic{width:16px;stroke-width:2.3}
 #trace{margin-top:22px;padding:0 20px;scroll-margin-top:12px}
-summary{cursor:pointer;list-style:none;gap:9px;font-size:17px;letter-spacing:-.4px;font-weight:700;padding:17px 0}
+summary{cursor:pointer;list-style:none;gap:9px;font-size:1.0625rem;letter-spacing:-.4px;font-weight:700;padding:17px 0}
 summary::-webkit-details-marker{display:none}
 summary .caret{margin-left:auto}
 [open] summary .caret,[aria-expanded=true] .caret{transform:rotate(180deg)}
-#calls{font-size:13px;font-weight:400;letter-spacing:0;color:var(--slate)}
+#calls{font-size:0.8125rem;font-weight:400;letter-spacing:0;color:var(--slate)}
 #entries{padding:0 0 7px;list-style:none}
-#entries li{border-top:1px solid var(--line);display:grid;grid-template-columns:77px 114px 74px minmax(0,1fr);gap:12px;padding:13px 0;font-size:13px;color:var(--slate);align-items:baseline}
+#entries li{border-top:1px solid var(--line);display:grid;grid-template-columns:77px 114px 74px minmax(0,1fr);gap:12px;padding:13px 0;font-size:0.8125rem;color:var(--slate);align-items:baseline}
 #entries b{color:var(--navy)}
-#entries time,#entries span{font:12px/1.5 ui-monospace,Consolas,monospace}
+#entries time,#entries span{font:0.75rem/1.5 ui-monospace,Consolas,monospace}
 #entries span{color:var(--blue);font-weight:700}
-footer.wrap{padding:28px 0 32px;font-size:13px;color:#59677c;text-align:center}
+footer.wrap{padding:28px 0 32px;font-size:0.8125rem;color:#59677c;text-align:center}
 dialog{width:min(92%,480px);border:0;border-radius:19px;padding:24px;box-shadow:0 20px 80px #01143432;color:var(--navy);max-height:88dvh}
 dialog::backdrop{background:#07163188;backdrop-filter:blur(3px)}
 .dialogTop{gap:10px;margin-bottom:18px}
 #close{background:#f1f4fa;border-radius:50%;width:36px;height:36px;flex:none}
-#dialogBody p,.empty p{font-size:15px;color:#44536b;margin:12px 0}
-#dialogBody h3{font-size:18px;margin-top:21px}
+#dialogBody p,.empty p{font-size:0.9375rem;color:#44536b;margin:12px 0}
+#dialogBody h3{font-size:1.125rem;margin-top:21px}
 #dialogBody .meta{margin:7px 0}
-.breakdown{border-radius:12px;padding:10px 15px;background:#f2f5fc;margin:14px 0;font-size:14px}
+.breakdown{border-radius:12px;padding:10px 15px;background:#f2f5fc;margin:14px 0;font-size:0.875rem}
 .breakdown div{display:flex;justify-content:space-between;gap:10px;padding:6px 0}
 .breakdown div:last-child{border-top:1px solid #d8e1f0;margin-top:6px;padding-top:11px;color:var(--blue);font-weight:700}
 .savedRow{display:flex;align-items:center;gap:8px;background:#f5f7fc;border-radius:10px;padding:14px;margin-top:9px}
 .savedRow .save{position:static;flex:none}
 .savedRow div{flex:1}
-.savedRow small{display:block;margin-top:4px;color:#465570;font-size:13px}
+.savedRow small{display:block;margin-top:4px;color:#465570;font-size:0.8125rem}
 .empty{grid-column:1/-1;text-align:center;padding:36px 24px}
 .empty p{max-width:450px;margin:12px auto}
 .empty button{margin:14px auto 0}
@@ -149,18 +149,18 @@ dialog::backdrop{background:#07163188;backdrop-filter:blur(3px)}
   #sidebar{padding:19px 16px}
   .place{font-size:12.5px;gap:4px}
   .cardEnd{padding-top:14px}
-  .price strong{font-size:19px}
-  .price{font-size:12px}
-  .cardEnd button{font-size:12px}
+  .price strong{font-size:1.1875rem}
+  .price{font-size:0.75rem}
+  .cardEnd button{font-size:0.75rem}
   .hero{padding-block:27px}
   .heroArt{width:66%}
   #search{width:51%;margin-top:18px}
-  #search input{font-size:15px}
+  #search input{font-size:0.9375rem}
 }
 @media(max-width:1070px){
   .workspace{grid-template-columns:minmax(0,1fr);gap:20px}
   .filterHead h2{display:none}
-  #toggleFilters{display:flex;font-size:17px}
+  #toggleFilters{display:flex;font-size:1.0625rem}
   #sidebar{padding:11px 17px;border-radius:12px}
   .filterHead{padding:0;border:0;margin:0;min-height:28px}
   #sidebar:not(.expanded) #filters{display:none}
@@ -171,42 +171,42 @@ dialog::backdrop{background:#07163188;backdrop-filter:blur(3px)}
   #budgetError{grid-column:1/-1;margin:5px 0}
   #search{width:54%;gap:9px}
   .heroArt{width:63%;background-size:100% 100%,auto 100%;background-position:100% 50%,69% 50%}
-  .samples button{font-size:12px;padding:6px 10px}
-  .hero h1{font-size:50px}
+  .samples button{font-size:0.75rem;padding:6px 10px}
+  .hero h1{font-size:3.125rem}
   .nav{gap:18px}
   .city{padding-right:18px}
 }
 @media(max-width:920px){
-  .brand{font-size:20px;gap:8px}
+  .brand{font-size:1.25rem;gap:8px}
   .brand svg{width:34px}
-  .nav{font-size:13px;gap:14px;height:65px}
+  .nav{font-size:0.8125rem;gap:14px;height:65px}
   .nav button{gap:5px}
   .city{padding-right:14px}
   .hero{padding:24px 3%;margin:17px 0}
-  .hero h1{font-size:44px}
+  .hero h1{font-size:2.75rem}
   #search{height:49px;padding-left:13px;margin:15px 0 12px}
-  #search input{font-size:14px}
+  #search input{font-size:0.875rem}
   #search button[type=submit]{height:38px;width:39px}
   .samples{gap:5px}
-  .samples button{font-size:11px;padding:6px 9px}
+  .samples button{font-size:0.6875rem;padding:6px 9px}
   .heroArt{width:57%;background-image:linear-gradient(90deg,#03112a 0%,transparent 30%),var(--hero)}
-  .meta{font-size:13px}
-  .place{font-size:12px}
+  .meta{font-size:0.8125rem}
+  .place{font-size:0.75rem}
   .cardBody{padding-inline:12px}
-  .price strong{font-size:17px}
-  .cardEnd button{font-size:12px;gap:2px}
+  .price strong{font-size:1.0625rem}
+  .cardEnd button{font-size:0.75rem;gap:2px}
   #entries li{grid-template-columns:65px 108px 60px minmax(0,1fr);gap:8px}
 }
 @media(max-width:780px){
   .wrap{width:93%}
   .nav button span{display:none}
-  .nav button{position:relative;font-size:17px;min-width:32px}
-  #savedCount{position:absolute;right:-4px;top:0;font-size:10px;line-height:15px;min-width:15px}
+  .nav button{position:relative;font-size:1.0625rem;min-width:32px}
+  #savedCount{position:absolute;right:-4px;top:0;font-size:0.625rem;line-height:15px;min-width:15px}
   .heroArt{width:61%;background-image:linear-gradient(90deg,#03112a 0%,#03112ab5 17%,transparent 45%),var(--hero)}
   #search{width:60%}
   .resultHead>div{display:block}
-  #heading{font-size:21px}
-  #count{font-size:13px}
+  #heading{font-size:1.3125rem}
+  #count{font-size:0.8125rem}
   .resultHead{margin-bottom:13px}
   #cards{grid-template-columns:minmax(0,1fr);gap:15px}
   .card{display:grid;grid-template-columns:36% minmax(0,1fr)}
@@ -215,21 +215,21 @@ dialog::backdrop{background:#07163188;backdrop-filter:blur(3px)}
   .picture.football:before,.picture.swimming:before,.picture.basketball:before{transform:translate(-50%,-50%)}
   .cardBody{padding:17px 19px}
   .cardEnd{padding-top:10px}
-  .cardEnd button,.price{font-size:14px}
-  .price strong{font-size:21px}
-  h3{font-size:21px}
-  .meta{font-size:14px}
+  .cardEnd button,.price{font-size:0.875rem}
+  .price strong{font-size:1.3125rem}
+  h3{font-size:1.3125rem}
+  .meta{font-size:0.875rem}
   .schedule{gap:6px;margin-top:10px;padding-top:10px}
   #filters{grid-template-columns:1fr 1fr}
   #filters>label:nth-of-type(n+3){grid-row:3}
   .field:nth-of-type(n+3){grid-row:4}
   #filters fieldset{gap:2px 16px}
-  .field input,.field select,#search input{font-size:16px}
+  .field input,.field select,#search input{font-size:1.0rem}
 }
 @media(max-width:640px){
   .wrap{width:calc(100% - 32px)}
   .nav{height:62px;gap:8px}
-  .brand{font-size:18px;letter-spacing:-.8px}
+  .brand{font-size:1.125rem;letter-spacing:-.8px}
   .brand svg{width:30px}
   .city{display:none}
   .hero{border-radius:16px;margin:16px 0;padding:20px 16px 14px}
@@ -239,16 +239,16 @@ dialog::backdrop{background:#07163188;backdrop-filter:blur(3px)}
   .heroArt:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#03112a 0%,transparent 42%)}
   #search{width:100%;border-radius:10px;height:48px;gap:9px;margin:20px 0 10px;padding-left:12px}
   #search>.ic{width:19px}
-  #search input::placeholder{font-size:13px}
+  #search input::placeholder{font-size:0.8125rem}
   .samples{flex-wrap:nowrap;overflow:auto;scrollbar-width:none;gap:7px;margin:0 -16px;padding:3px 16px}
-  .samples button{flex:none;font-size:12px;padding:7px 11px}
+  .samples button{flex:none;font-size:0.75rem;padding:7px 11px}
   .workspace{gap:18px}
-  .resultHead h2{font-size:20px}
-  #toLog{font-size:13px;padding:0 11px;gap:6px}
+  .resultHead h2{font-size:1.25rem}
+  #toLog{font-size:0.8125rem;padding:0 11px;gap:6px}
   #sidebar{padding:10px 14px}
-  #toggleFilters{font-size:16px;min-height:32px}
+  #toggleFilters{font-size:1.0rem;min-height:32px}
   #reset{min-height:32px}
-  .field select,.field input{font-size:16px}
+  .field select,.field input{font-size:1.0rem}
   #filters fieldset{display:block}
   .card{display:flex}
   .picture{width:100%;height:clamp(162px,44vw,233px);min-height:0}
@@ -256,29 +256,29 @@ dialog::backdrop{background:#07163188;backdrop-filter:blur(3px)}
   .picture.football:before{transform:translate(-50%,-61%)}
   .picture.swimming:before{transform:translate(-50%,-58%)}
   .picture.basketball:before{transform:translate(-50%,-64%)}
-  .fit{font-size:14px}
+  .fit{font-size:0.875rem}
   .save{width:39px;height:39px}
   .cardBody{padding:17px 18px}
   .schedule{gap:9px;margin-top:13px;padding-top:13px}
   #trace{padding:0 15px}
-  summary{font-size:16px}
+  summary{font-size:1.0rem}
   #entries li{grid-template-columns:66px 1fr auto}
   #entries li div{grid-column:1/-1}
   dialog{padding:19px}
-  footer.wrap{font-size:12px}
+  footer.wrap{font-size:0.75rem}
 }
 @media(max-width:470px){
   .hero h1{max-width:56%;font-size:clamp(31px,9.2vw,41px)}
   .heroArt{background-position:100% 50%,65% 50%;background-size:100% 100%,auto 85%;background-repeat:no-repeat;background-position-y:top}
   .heroArt:after{background:linear-gradient(0deg,#03112a 14%,transparent 45%)}
   .field .ic:first-child{display:none}
-  .field select{padding-left:10px;padding-right:22px;font-size:14px}
+  .field select{padding-left:10px;padding-right:22px;font-size:0.875rem}
   .field .ic:last-child{right:6px}
   #filters{gap:0 9px}
   .resultHead h2{font-size:clamp(16px,4.95vw,21px);letter-spacing:-.6px}
 }
 @media(max-width:375px){
-  .brand{font-size:16px}
+  .brand{font-size:1.0rem}
   .nav{gap:4px}
   .hero{padding-inline:12px}
   .samples{margin-inline:-12px;padding-inline:12px}
@@ -287,6 +287,91 @@ dialog::backdrop{background:#07163188;backdrop-filter:blur(3px)}
   #filters{display:block}
   #filters .field{margin-bottom:15px}
 }
+
+/* Profile, themes and accessibility */
+:root{--surface:#fff;--soft:#f2f5fc;--danger:#af3035}
+html[data-theme=dark]{color-scheme:dark;--surface:#101e33;--soft:#1c2c45;--line:#2c405a;--slate:#b9c9dd;--muted:#aabbd2;--blue:#92b4ff;--navy:#f3f6fe;--green:#6ee5b9;--danger:#ff999e}
+[data-theme=dark] body{background:#081222}
+[data-theme=dark] :is(.card,.panel,header,#toLog,dialog,.skip:focus,.save,#search,option){background:var(--surface);border-color:var(--line)}
+[data-theme=dark] #search{background:#203350;box-shadow:0 0 0 1px #506584}
+[data-theme=dark] .brand svg path{fill:var(--blue)}
+[data-theme=dark] .brand svg path:last-child{fill:var(--lime)}
+[data-theme=dark] :is(.field,.city,.schedule,.breakdown div:last-child){border-color:var(--line)}
+[data-theme=dark] :is(.field,.city,#intent b,#filters fieldset label){color:var(--navy)}
+[data-theme=dark] :is(.meta:not(.matched,.diff),.meta:not(.matched,.diff) .ic,footer.wrap,#dialogBody p,.empty p,.savedRow small),
+[data-theme=dark] input::placeholder{color:var(--slate)}
+[data-theme=dark] :is(.diff,.diff .ic){color:#ffc38a}
+[data-theme=dark] :is(.savedRow,.breakdown,#close){background:var(--soft)}
+[data-theme=dark] #savedCount{color:#0a1730}
+[data-theme=dark] .live{box-shadow:0 0 0 3px #15403b}
+[data-theme=dark] .notice{background:#432b18;color:#ffdaa6;border-color:#69492a}
+[data-theme=dark] :is(.notice.neutral,#intent span){background:#1c345b;color:#c7dcff;border-color:#385684}
+[data-theme=dark] #budgetError,.danger{color:var(--danger)}
+#profile,.avatar{border-radius:50%;width:38px;height:38px;min-height:0;flex:none;display:grid;place-items:center;color:white;background:#2452e9}
+#profile:hover{box-shadow:0 0 0 4px #658fff42}
+#profile .ic,.avatar .ic{width:22px;height:22px}
+.identity,.shortcuts,.setting,.manage,#themes,#themes label{display:flex;align-items:center;gap:10px}
+.identity{gap:14px}
+.avatar{width:48px;height:48px;background:#0a1c40;color:var(--lime)}
+.avatar .ic{width:28px;height:28px}
+#guest small,#settingsStatus{font-size:0.8125rem;color:var(--slate);display:block;line-height:1.45}
+#device{margin-top:3px}
+#closeGuest{background:var(--soft);border-radius:50%;width:36px;height:36px;flex:none}
+.shortcuts button,.historyRow{background:var(--soft);flex:1;border-radius:12px;padding:14px;font-size:0.875rem;justify-content:start}
+.shortcuts .ic,.historyRow .ic,.shortcuts b{color:var(--blue)}
+.shortcuts b{margin-left:auto}
+.historyRow{margin-bottom:9px;text-align:left;width:100%;justify-content:space-between}
+.shortcuts button:hover,.historyRow:hover{box-shadow:inset 0 0 0 1px var(--blue)}
+.appearance{border:0;padding:0;margin:22px 0 12px;min-width:0}
+.appearance legend,.setting{font-size:0.9375rem;font-weight:700;padding:0}
+#themes{display:grid;grid-template-columns:repeat(3,1fr);background:var(--soft);border-radius:12px;padding:4px;gap:4px;margin-top:9px}
+#themes label{position:relative;justify-content:center;gap:6px;color:var(--slate);padding:10px 1px;border-radius:9px;font-size:0.875rem;font-weight:700}
+#themes input{position:absolute;inset:0;margin:0;opacity:0;width:100%;height:100%;cursor:pointer}
+#themes label:has(:checked){background:var(--surface);color:var(--blue);box-shadow:0 2px 5px #02163c19}
+#themes label:has(:focus-visible){outline:3px solid var(--blue)}
+.setting{justify-content:space-between;min-height:49px;border-bottom:1px solid var(--line);padding:8px 0}
+.setting:last-of-type{border:0}
+.setting select{background:var(--soft);padding:8px 10px;border-radius:9px;font-size:0.875rem;min-width:115px}
+.setting input{flex:none;appearance:none;background:#79869a;border-radius:24px;padding:3px;width:43px;height:25px}
+.setting input:checked{background:#2556ed}
+.setting input:before{content:"";display:block;background:white;width:19px;height:19px;border-radius:50%}
+.setting input:checked:before{margin-left:auto}
+.manage{justify-content:space-between;border-top:1px solid var(--line);padding-top:12px;margin-top:18px;flex-wrap:wrap}
+.manage button,#dialogBody .danger{font-size:0.875rem;min-height:36px}
+.danger:hover{text-decoration:underline;color:var(--danger)}
+#settingsStatus:not(:empty){margin-top:8px}
+html[data-large=true]{font-size:118%}
+[data-large=true] h3{font-size:1.28rem}
+:is([data-large=true],html:not(:lang(en))) #entries li{grid-template-columns:auto 1fr auto}
+:is([data-large=true],html:not(:lang(en))) #entries li div{grid-column:1/-1}
+html:not(:lang(en)) :is(h2,summary,.sportLabel,.fit,#search input){letter-spacing:normal;line-height:1.45}
+html:not(:lang(en)) .hero h1{font-size:clamp(30px,3.8vw,56px);letter-spacing:normal;-webkit-text-stroke:0;line-height:1.25}
+html:not(:lang(en)) .hero em{font-style:normal}
+html:not(:lang(en)) .samples button{line-height:1.4}
+@media(max-width:1100px){:is([data-large=true],html:not(:lang(en))) .nav button span{display:none}}
+@media(max-width:920px){.nav button span{display:none}.nav{gap:12px}}
+@media(max-width:780px){.city{display:none}}
+@media(max-width:640px){
+  #profile{width:34px;height:34px}.nav{gap:6px;height:auto;min-height:64px;padding:8px 0}
+  .brand{font-size:1.0rem;gap:6px;max-width:210px}
+  .shortcuts button{flex-wrap:wrap;padding:12px 8px;gap:5px}
+  #themes label{flex-direction:column;gap:4px}
+  .setting select{font-size:1.0rem}
+  html:not(:lang(en)) .hero h1{font-size:clamp(21px,5.9vw,34px);max-width:57%}
+  .resultHead{flex-wrap:wrap}
+  :is([data-large=true],html:not(:lang(en))) #sidebar.expanded #filters{grid-template-columns:1fr}
+  :is([data-large=true],html:not(:lang(en))) #filters>*{grid-row:auto}
+}
+@media(max-width:375px){.nav{gap:3px}.brand{font-size:0.9375rem}.brand svg{width:24px}}
+@media(forced-colors:active){.setting input,#themes input{appearance:auto;position:static;opacity:1;width:auto;height:auto}.setting input:before{display:none}}
+/* A nonblocking introduction, with no timer in the search path. */
+#intro{position:fixed;z-index:20;inset:0;display:grid;place-content:center;background:#03112a;pointer-events:none;animation:reveal .72s ease-out forwards}
+#intro svg{width:80px;animation:sprint .55s ease-out both}
+@keyframes reveal{0%,45%{opacity:1}100%{opacity:0;visibility:hidden}}
+@keyframes sprint{from{transform:translateX(-32px) scale(.84);opacity:0}to{transform:translateX(0);opacity:1}}
+[data-reduced=true] #intro,body:focus-within #intro{display:none}
+[data-reduced=true] *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+@media(prefers-reduced-motion:reduce){#intro{display:none}*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 
 /* Embedded, offline assets. DM Sans is distributed under the SIL OFL below. */
 @font-face{font-family:"DM Sans";font-style:normal;font-weight:400;font-display:swap;src:url(data:font/woff;base64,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) format("woff")}
@@ -394,6 +479,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></symbol>
+  <symbol id="screen" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M12 17v4m-4 0h8"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M20 14a9 9 0 0 1-10-11 9.3 9.3 0 1 0 10 11Z"/></symbol>
   <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
   <symbol id="heart" viewBox="0 0 24 24"><path d="M6 4a1.5 1.5 0 0 1 1.5-1.5h9A1.5 1.5 0 0 1 18 4v17l-6-4.3L6 21Z"/></symbol>
   <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.2 9.4a2.85 2.85 0 1 1 4.43 2.38C12.5 12.5 12 12.9 12 14M12 17h.01"/></symbol>
@@ -422,6 +511,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <div class="city"><svg class="ic"><use href="#pin"/></svg>Visakhapatnam</div>
     <button id="saved" aria-label="Saved programs"><svg class="ic"><use href="#heart"/></svg><span>Saved</span><b id="savedCount" hidden></b></button>
     <button id="helpBtn" aria-label="How it works"><svg class="ic"><use href="#help"/></svg><span>How it works</span></button>
+    <button id="profile" aria-label="Guest profile" aria-haspopup="dialog" aria-controls="guest"><svg class="ic"><use href="#person"/></svg></button>
   </div>
 </header>
 <main class="wrap">
@@ -483,10 +573,45 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   </div>
 </main>
 <footer class="wrap">Demo directory · All programs, fees and distances are fictional. Distances are from Visakhapatnam town centre.</footer>
+<dialog id="guest" aria-labelledby="guestTitle">
+  <div class="dialogTop">
+    <div class="identity">
+      <div class="avatar"><svg class="ic" aria-hidden="true"><use href="#person"/></svg></div>
+      <div><h2 id="guestTitle">Guest profile</h2><small id="device">On this browser only</small></div>
+    </div>
+    <button id="closeGuest" aria-label="Close settings"><svg class="ic"><use href="#x"/></svg></button>
+  </div>
+  <div class="shortcuts">
+    <button id="bookmarks"><svg class="ic"><use href="#heart"/></svg><span>Saved</span><b id="totalSaved"></b></button>
+    <button id="recent"><svg class="ic"><use href="#back"/></svg><span>History</span><b id="totalRecent"></b></button>
+  </div>
+  <fieldset class="appearance"><legend>Appearance</legend>
+    <div id="themes">
+      <label><input type="radio" name="theme" value="system"><svg class="ic"><use href="#screen"/></svg>System</label>
+      <label><input type="radio" name="theme" value="light"><svg class="ic"><use href="#sun"/></svg>Light</label>
+      <label><input type="radio" name="theme" value="dark"><svg class="ic"><use href="#moon"/></svg>Dark</label>
+    </div>
+  </fieldset>
+  <label class="setting">Language<select id="language">
+    <option lang="en" value="en">English</option><option lang="te" value="te">తెలుగు</option><option lang="hi" value="hi">हिन्दी</option>
+  </select></label>
+  <label class="setting">Larger text<input type="checkbox" role="switch" id="large"></label>
+  <label class="setting">Reduce motion<input type="checkbox" role="switch" id="reduced"></label>
+  <label class="setting">Remember searches<input type="checkbox" role="switch" id="remember"></label>
+  <small>Up to 10 searches, including access needs. Anyone using this browser can see them.</small>
+  <div class="manage">
+    <button class="link" id="defaults">Reset settings</button>
+    <button class="danger" id="forget">Clear guest data</button>
+  </div>
+  <div id="settingsStatus" role="status"></div>
+</dialog>
 <dialog id="popup" aria-labelledby="dialogTitle">
   <div class="dialogTop"><h2 id="dialogTitle"></h2><button id="close" aria-label="Close dialog"><svg class="ic"><use href="#x"/></svg></button></div>
   <div id="dialogBody"></div>
 </dialog>
+<div id="intro" aria-hidden="true" hidden>
+  <svg viewBox="0 0 44 36"><path fill="#d3fa45" d="M0 32 16 4h10L10 32zM15 32 31 4h11L26 32z"/><path fill="white" d="m31 32 6.4-11L44 32z"/></svg>
+</div>
 <script src="data.js"></script>
 <script src="agent.js"></script>
 <script>
@@ -504,9 +629,8 @@ function setupFinder() {
   const fullHint = query.placeholder;
   const narrow = window.matchMedia("(max-width: 920px)");
   function hint() {
-    query.placeholder = narrow.matches ? "Try “Badminton under ₹1,000”" : fullHint;
+    query.placeholder = tr(narrow.matches || settings.large ? "Try “Badminton under ₹1,000”" : fullHint);
   }
-  hint();
   narrow.addEventListener("change", hint);
   const filters = byId("filters");
   const popup = byId("popup");
@@ -521,6 +645,348 @@ function setupFinder() {
 
   for (const sport of SPORTS) byId("sportField").add(new Option(sport, sport));
   for (const area of AREAS) byId("area").add(new Option(area, area));
+  // Translate UI text only. Preserve field values, proper names and the original
+  // English text of each node so switching languages never compounds changes.
+  const labels = {"Guest profile": ["అతిథి ప్రొఫైల్", "अतिथि प्रोफ़ाइल"],
+    "On this browser only": ["ఈ బ్రౌజర్‌లో మాత్రమే", "सिर्फ़ इस ब्राउज़र में"],
+    "Changes may only last until you close this page.": ["ఈ పేజీ మూసిన తర్వాత మార్పులు పోవచ్చు.", "पेज बंद करने पर बदलाव मिट सकते हैं।"],
+    "Close settings": ["సెట్టింగ్‌లు మూసివేయండి", "सेटिंग बंद करें"],
+    "Saved": ["సేవ్ చేసినవి", "सहेजे गए"],
+    "History": ["చరిత్ర", "इतिहास"],
+    "Appearance": ["రూపం", "थीम"],
+    "System": ["సిస్టమ్", "सिस्टम"],
+    "Light": ["లైట్", "लाइट"],
+    "Dark": ["డార్క్", "डार्क"],
+    "Language": ["భాష", "भाषा"],
+    "Larger text": ["పెద్ద అక్షరాలు", "बड़े अक्षर"],
+    "Reduce motion": ["కదలిక తగ్గించండి", "एनिमेशन कम करें"],
+    "Remember searches": ["శోధనలు గుర్తుంచుకోండి", "खोज याद रखें"],
+    "Up to 10 searches, including access needs. Anyone using this browser can see them.": ["అవసరమైన సదుపాయాలతో సహా 10 శోధనల వరకు ఈ బ్రౌజర్ వాడే ఎవరైనా చూడవచ్చు.", "सुविधाओं सहित पिछली 10 खोजें इस ब्राउज़र का इस्तेमाल करने वाला कोई भी देख सकता है।"],
+    "Reset settings": ["సెట్టింగ్‌లు రీసెట్ చేయండి", "सेटिंग रीसेट करें"],
+    "Clear guest data": ["అతిథి డేటా తొలగించండి", "अतिथि डेटा मिटाएँ"],
+    "Clear history": ["చరిత్ర తొలగించండి", "इतिहास मिटाएँ"],
+    "Search history": ["శోధన చరిత్ర", "खोज इतिहास"],
+    "Settings reset.": ["సెట్టింగ్‌లు రీసెట్ అయ్యాయి.", "सेटिंग रीसेट हो गईं।"],
+    "History cleared.": ["చరిత్ర తొలగించబడింది.", "इतिहास मिट गया।"],
+    "Guest data cleared.": ["అతిథి డేటా తొలగించబడింది.", "अतिथि डेटा मिट गया।"],
+    "Browser storage is unavailable.": ["బ్రౌజర్ నిల్వ అందుబాటులో లేదు.", "ब्राउज़र स्टोरेज उपलब्ध नहीं है।"],
+    "Submit a search or choose an example to see it here.": ["ఇక్కడ చూడటానికి శోధించండి లేదా ఉదాహరణ ఎంచుకోండి.", "यहाँ देखने के लिए खोज भेजें या उदाहरण चुनें।"],
+    "Remove saved programs, searches and settings from this browser?": ["ఈ బ్రౌజర్ నుండి సేవ్ చేసిన ప్రోగ్రామ్‌లు, శోధనలు, సెట్టింగ్‌లు తొలగించాలా?", "इस ब्राउज़र से सहेजे गए कार्यक्रम, खोजें और सेटिंग मिटाएँ?"],
+    "Remove all recent searches from this browser?": ["ఈ బ్రౌజర్ నుండి ఇటీవలి శోధనలు తొలగించాలా?", "इस ब्राउज़र से सभी हाल की खोजें मिटाएँ?"],
+    "Cancel": ["రద్దు", "रद्द करें"],
+    "Skip to recommendations": ["సూచనలకు వెళ్లండి", "सुझाव पर जाएँ"],
+    "Saved programs": ["సేవ్ చేసిన ప్రోగ్రామ్‌లు", "सहेजे गए कार्यक्रम"],
+    "How it works": ["ఇది ఎలా పనిచేస్తుంది", "यह कैसे काम करता है"],
+    "Find your": ["మీ ఆటను", "अपना खेल"],
+    "game.": ["ఎంచుకోండి", "चुनें"],
+    "Describe the sports program you want": ["మీకు కావలసిన క్రీడను వివరించండి", "अपनी पसंद के खेल के बारे में बताएँ"],
+    "Try “Badminton under ₹1,000 in the evening”": ["ఉదా. సాయంత్రం బ్యాడ్మింటన్ ₹1,000", "जैसे शाम को बैडमिंटन ₹1,000"],
+    "Try “Badminton under ₹1,000”": ["ఉదా. బ్యాడ్మింటన్ ₹1,000", "जैसे बैडमिंटन ₹1,000"],
+    "Clear search text": ["శోధన తొలగించండి", "खोज हटाएँ"],
+    "Show my recommendations": ["సూచనలు చూపండి", "सुझाव दिखाएँ"],
+    "Example searches": ["ఉదాహరణలు", "उदाहरण"],
+    "Evening football": ["సాయంత్రం ఫుట్‌బాల్", "शाम को फ़ुटबॉल"],
+    "Swimming under ₹800": ["ఈత ₹800 లోపు", "तैराकी ₹800 तक"],
+    "Wheelchair access": ["వీల్‌చైర్ సదుపాయం", "व्हीलचेयर की सुविधा"],
+    "Accessible toilet": ["అందుబాటులో ఉండే శౌచాలయం", "सुगम शौचालय"],
+    "Parking": ["పార్కింగ్", "पार्किंग"],
+    "Preferences": ["ప్రాధాన్యతలు", "प्राथमिकताएँ"],
+    "Filters": ["ఫిల్టర్లు", "फ़िल्टर"],
+    "Reset all": ["అన్నీ రీసెట్ చేయండి", "सभी रीसेट करें"],
+    "Sport": ["క్రీడ", "खेल"],
+    "All sports": ["అన్ని క్రీడలు", "सभी खेल"],
+    "Badminton": ["బ్యాడ్మింటన్", "बैडमिंटन"],
+    "Swimming": ["ఈత", "तैराकी"],
+    "Football": ["ఫుట్‌బాల్", "फ़ुटबॉल"],
+    "Cricket": ["క్రికెట్", "क्रिकेट"],
+    "Basketball": ["బాస్కెట్‌బాల్", "बास्केटबॉल"],
+    "Tennis": ["టెన్నిస్", "टेनिस"],
+    "Monthly budget": ["నెలవారీ బడ్జెట్", "मासिक बजट"],
+    "No limit": ["పరిమితి లేదు", "कोई सीमा नहीं"],
+    "Preferred area": ["ఇష్టమైన ప్రాంతం", "पसंदीदा इलाका"],
+    "All areas": ["అన్ని ప్రాంతాలు", "सभी इलाके"],
+    "Time of day": ["సమయం", "समय"],
+    "Any time": ["ఏ సమయమైనా", "कभी भी"],
+    "Morning": ["ఉదయం", "सुबह"],
+    "Afternoon": ["మధ్యాహ్నం", "दोपहर"],
+    "Evening": ["సాయంత్రం", "शाम"],
+    "Accessibility needs": ["కావలసిన సదుపాయాలు", "ज़रूरी सुविधाएँ"],
+    "Top recommendations": ["ఉత్తమ సూచనలు", "सबसे अच्छे सुझाव"],
+    "Agent log": ["ఏజెంట్ లాగ్", "एजेंट लॉग"],
+    "Agent execution log": ["ఏజెంట్ తీసుకున్న చర్యలు", "एजेंट की गतिविधि"],
+    "steps": ["దశలు", "चरण"],
+    "Interpret": ["అర్థం చేసుకోవడం", "अनुरोध समझना"],
+    "Filter directory": ["వడపోత", "छँटाई"],
+    "Rank suitability": ["ర్యాంకింగ్", "रैंकिंग"],
+    "Explain result": ["ఫలిత వివరణ", "परिणाम का कारण"],
+    "Text applied.": ["వచనం ఉపయోగించాం.", "लिखी गई पसंद लागू हुई।"],
+    "No restrictions. All programs are eligible.": ["పరిమితులు లేవు. అన్ని ప్రోగ్రామ్‌లు అర్హమైనవే.", "कोई सीमा नहीं। सभी कार्यक्रम शामिल हैं।"],
+    "Checked all requested criteria.": ["అన్ని అవసరాలను పరిశీలించాం.", "सभी शर्तें जाँची गईं।"],
+    "Scored cost, distance, beginner support and area against the original preferences.": ["మొదటి ప్రాధాన్యతల ప్రకారం ఖర్చు, దూరం, కొత్తవారికి మద్దతు, ప్రాంతానికి పాయింట్లు ఇచ్చాం.", "मूल पसंद के अनुसार खर्च, दूरी, नए खिलाड़ियों की मदद और इलाके को अंक दिए।"],
+    "Demo directory · All programs, fees and distances are fictional. Distances are from Visakhapatnam town centre.": ["నమూనా జాబితా · ప్రోగ్రామ్‌లు, ఫీజులు, దూరాలు కల్పితం. దూరాలు విశాఖపట్నం నగర కేంద్రం నుండి.", "नमूना सूची · सभी कार्यक्रम, शुल्क और दूरियाँ काल्पनिक हैं। दूरियाँ विशाखापत्तनम शहर के केंद्र से हैं।"],
+    "Close dialog": ["మూసివేయండి", "बंद करें"],
+    "Save": ["సేవ్ చేయండి", "सहेजें"],
+    "Rank": ["స్థానం", "स्थान"],
+    "match": ["సరిపోలిక", "मेल"],
+    "km from centre": ["కి.మీ. నగర కేంద్రం నుండి", "कि.मी. शहर के केंद्र से"],
+    "km from town centre": ["కి.మీ. నగర కేంద్రం నుండి", "कि.मी. शहर के केंद्र से"],
+    "Mon": ["సోమ", "सोम"],
+    "Tue": ["మంగళ", "मंगल"],
+    "Wed": ["బుధ", "बुध"],
+    "Thu": ["గురు", "गुरु"],
+    "Fri": ["శుక్ర", "शुक्र"],
+    "Sat": ["శని", "शनि"],
+    "Sun": ["ఆది", "रवि"],
+    "to": ["నుండి", "से"],
+    "Beginner friendly": ["కొత్తవారికి అనుకూలం", "शुरुआती लोगों के लिए"],
+    "Experienced players": ["అనుభవం ఉన్నవారికి", "अनुभवी खिलाड़ियों के लिए"],
+    "For experienced players": ["అనుభవం ఉన్నవారికి", "अनुभवी खिलाड़ियों के लिए"],
+    "/month": ["/నెల", "/माह"],
+    "Free": ["ఉచితం", "मुफ़्त"],
+    "Why this match for": ["ఎందుకు సూచించాం", "सुझाव का कारण"],
+    "Why this match": ["ఎందుకు సూచించాం", "यह सुझाव क्यों"],
+    "Check your budget": ["బడ్జెట్ చూడండి", "बजट जाँचें"],
+    "Enter a whole amount from 0 to 99,99,999.": ["0 నుండి 99,99,999 లోపు పూర్ణ సంఖ్య ఇవ్వండి.", "0 से 99,99,999 तक पूर्ण संख्या डालें।"],
+    "Use a non-negative whole amount or leave the budget blank.": ["సున్నా లేదా ధన పూర్ణాంకం ఇవ్వండి లేదా బడ్జెట్ ఖాళీగా ఉంచండి.", "शून्य या धन पूर्णांक डालें या बजट खाली छोड़ें।"],
+    "Invalid budget. Search paused.": ["బడ్జెట్ చెల్లదు. శోధన ఆగింది.", "अमान्य बजट। खोज रोक दी गई।"],
+    "No suitable programs": ["సరిపడే ప్రోగ్రామ్‌లు లేవు", "कोई उपयुक्त कार्यक्रम नहीं"],
+    "Closest alternatives": ["దగ్గరి ప్రత్యామ్నాయాలు", "सबसे नज़दीकी विकल्प"],
+    "Searching for": ["శోధన", "खोज"],
+    "Use filters only": ["ఫిల్టర్లు మాత్రమే", "सिर्फ़ फ़िल्टर लगाएँ"],
+    "No exact matches.": ["అన్నీ సరిపోయేవి లేవు.", "सटीक मेल नहीं मिला।"],
+    "Tried": ["ప్రయత్నించినవి", "आज़माए गए विकल्प"],
+    "Sport and accessibility stayed fixed.": ["క్రీడ, సదుపాయాలు మార్చలేదు.", "खेल और सुविधाएँ नहीं बदलीं।"],
+    "No match in this directory": ["ఈ జాబితాలో సరిపోలిక లేదు", "इस सूची में कोई मेल नहीं"],
+    "Start over": ["మళ్లీ ప్రారంభించండి", "फिर शुरू करें"],
+    "No budget limit": ["బడ్జెట్ పరిమితి లేదు", "बजट सीमा नहीं"],
+    "Budget of": ["బడ్జెట్", "बजट"],
+    "No area preference": ["ఏ ప్రాంతమైనా", "कोई भी इलाका"],
+    "Exactly on budget": ["బడ్జెట్‌కు సమానం", "बिल्कुल बजट के बराबर"],
+    "below your budget": ["బడ్జెట్ కంటే తక్కువ", "बजट से कम"],
+    "over your budget": ["బడ్జెట్ కంటే ఎక్కువ", "बजट से अधिक"],
+    "slot available": ["సమయం అందుబాటులో ఉంది", "समय उपलब्ध है"],
+    "Accessibility": ["సదుపాయాలు", "सुविधाएँ"],
+    "Required": ["అవసరం", "ज़रूरी"],
+    "No features listed.": ["సదుపాయాలు నమోదు కాలేదు.", "कोई सुविधा दर्ज नहीं है।"],
+    "Match score": ["సరిపోలిక స్కోరు", "मिलान के अंक"],
+    "Rounded total": ["మొత్తం (సుమారు)", "कुल (लगभग)"],
+    "Scores use the original preferences, including after a wider search. A match score is a ranking aid, not a probability.": ["శోధన విస్తరించినా మొదటి ఎంపికలతోనే స్కోరు లెక్కిస్తాం. స్కోరు క్రమాన్ని సూచిస్తుంది.", "खोज बढ़ाने के बाद भी मूल पसंद से अंक मिलते हैं। अंक तुलना के लिए हैं।"],
+    "No access features listed": ["సదుపాయాలు నమోదు కాలేదు", "कोई सुविधा दर्ज नहीं है"],
+    "Saved on this browser.": ["ఈ బ్రౌజర్‌లో సేవ్ చేశాం.", "इस ब्राउज़र में सहेजा गया।"],
+    "Only saved until this page closes.": ["ఈ పేజీ మూసే వరకు మాత్రమే.", "पेज बंद होने तक सहेजा गया।"],
+    "Your current search filters do not apply here.": ["ప్రస్తుత ఫిల్టర్లు ఇక్కడ వర్తించవు.", "मौजूदा फ़िल्टर यहाँ लागू नहीं होते।"],
+    "Choose the bookmark on a recommendation to keep its fee, schedule and access details here.": ["ఫీజు, సమయం, సదుపాయాలు ఇక్కడ చూడటానికి సూచనపై బుక్‌మార్క్ ఎంచుకోండి.", "शुल्क, समय और सुविधाएँ यहाँ रखने के लिए सुझाव पर बुकमार्क दबाएँ।"],
+    "Up to": ["గరిష్ఠంగా", "अधिकतम"],
+    "Outside": ["ఈ ప్రాంతం బయట", "इस इलाके से बाहर"],
+    "No morning slot": ["ఉదయం సమయం లేదు", "सुबह का समय नहीं"],
+    "No afternoon slot": ["మధ్యాహ్నం సమయం లేదు", "दोपहर का समय नहीं"],
+    "No evening slot": ["సాయంత్రం సమయం లేదు", "शाम का समय नहीं"],
+    "All time slots": ["అన్ని సమయాలు", "सभी समय"],
+    "Budget +25% to": ["బడ్జెట్ +25%", "बजट +25%"],
+    "Budget limit removed": ["బడ్జెట్ పరిమితి తీసేశాం", "बजट सीमा हटाई गई"],
+    "No matches. Retried with": ["సరిపోలలేదు. మళ్లీ ప్రయత్నించినవి", "कोई मेल नहीं। फिर कोशिश की"],
+    "Distance from town centre affects ranking only. No distance limit was applied.": ["దూరం ర్యాంకుకు మాత్రమే. దూర పరిమితి వర్తించలేదు.", "दूरी केवल रैंकिंग के लिए है। कोई दूरी सीमा लागू नहीं हुई।"],
+    "No keywords recognised. Try a listed sport or use the filters.": ["పదాలు గుర్తించలేదు. జాబితాలోని క్రీడ లేదా ఫిల్టర్లు ఉపయోగించండి.", "शब्द समझ नहीं आए। सूची का खेल या फ़िल्टर चुनें।"],
+    "Days are shown on each card. The time filter only checks morning, afternoon or evening.": ["కార్డుపై రోజులు ఉంటాయి. సమయం ఉదయం, మధ్యాహ్నం లేదా సాయంత్రం మాత్రమే.", "दिन कार्ड पर हैं। समय में सुबह, दोपहर या शाम देखी जाती है।"],
+    "All your access requirements stayed in place.": ["అన్ని సదుపాయాల అవసరాలు అలాగే ఉంచాం.", "सभी ज़रूरी सुविधाएँ बरकरार रखी गईं।"],
+    "or": ["లేదా", "या"],
+    "This demo uses 30 fictional programs in Visakhapatnam. All fees, access features and distances are illustrative.": ["విశాఖపట్నంలో 30 కల్పిత ప్రోగ్రామ్‌ల నమూనా ఇది. ఫీజులు, సదుపాయాలు, దూరాలు ఊహించినవి.", "इस डेमो में विशाखापत्तनम के 30 काल्पनिक कार्यक्रम हैं। शुल्क, सुविधाएँ और दूरियाँ उदाहरण हैं।"],
+    "1. Tell us what matters": ["1. మీ అవసరాలు చెప్పండి", "1. अपनी पसंद बताएँ"],
+    "Use the filters or type a request. Recognised keywords take priority for sport, area, budget and time. Type two sports to allow either one. Access needs add to checked boxes.": ["ఫిల్టర్లు లేదా గుర్తించే పదాలు వాడండి. క్రీడ, ప్రాంతం, బడ్జెట్, సమయానికి టైప్ చేసిన మాటలకే ప్రాధాన్యం. రెండు క్రీడలు ఇస్తే ఏదైనా సరిపోతుంది. సదుపాయాలు కలుపుతాం.", "फ़िल्टर या सरल शब्द लिखें। खेल, इलाका, बजट और समय के लिए लिखे शब्द पहले आते हैं। दो खेल में से कोई एक चलेगा। सुविधाएँ जोड़ी जाती हैं।"],
+    "2. Check every requirement": ["2. అన్ని అవసరాలు పరిశీలించండి", "2. सभी शर्तें जाँचें"],
+    "When nothing fits, the finder tries all areas, then a 25% larger budget, then any time, then no budget cap. It stops at the first success. Sport and access needs stay fixed.": ["సరిపోలకపోతే అన్ని ప్రాంతాలు, 25% ఎక్కువ బడ్జెట్, ఏ సమయమైనా, చివరగా బడ్జెట్ పరిమితి లేకుండా ప్రయత్నిస్తాం. సరిపోలగానే ఆగుతాం. క్రీడ, సదుపాయాలు మార్చం.", "मेल न मिले तो सभी इलाके, 25% अधिक बजट, कोई भी समय और अंत में बिना बजट सीमा के कोशिश होती है। पहले मेल पर खोज रुकती है। खेल और सुविधाएँ तय रहती हैं।"],
+    "3. Compare the top three": ["3. మొదటి మూడింటిని పోల్చండి", "3. पहले तीन की तुलना करें"],
+    "Monthly fee contributes up to 35 points, distance from town centre 30, beginner support 20 and preferred area 15. These weights are design choices. Open “Why this match” to check a score.": ["నెలవారీ ఫీజుకు 35, నగర కేంద్రం నుండి దూరానికి 30, కొత్తవారికి మద్దతుకు 20, ప్రాంతానికి 15 పాయింట్లు. ఇవి రూపకల్పనలో ఎంచుకున్నవి. వివరణకు “ఎందుకు సూచించాం” తెరవండి.", "मासिक शुल्क के 35, केंद्र से दूरी के 30, शुरुआती मदद के 20 और इलाके के 15 अंक हैं। ये चुने हुए भार हैं। विवरण के लिए “यह सुझाव क्यों” खोलें।"],
+    "Distance from town centre affects ranking only. You cannot filter by travel radius.": ["నగర కేంద్రం నుండి దూరం ర్యాంకుకు మాత్రమే. దూరంతో వడపోత లేదు.", "शहर के केंद्र से दूरी केवल रैंकिंग के लिए है। दूरी का फ़िल्टर नहीं है।"],
+    "The agent uses local keyword rules. Review the interpreted request above the results. No search text leaves this page.": ["ఏజెంట్ స్థానిక పద నియమాలు వాడుతుంది. ఫలితాల పైన అర్థం చేసుకున్న ఎంపికలు చూడండి. శోధన పేజీ దాటి వెళ్లదు.", "एजेंट स्थानीय शब्द नियम इस्तेमाल करता है। परिणामों के ऊपर समझी गई पसंद जाँचें। खोज इस पेज से बाहर नहीं जाती।"]};
+  const escapePattern = s => s.replace(/[.*+?^$()|[\]\\]/g, "\\$&");
+  const phrase = new RegExp("(?<![a-zA-Z])(?:" + [...VENUES.map(v => v.name), ...Object.keys(labels)]
+    .sort((a,b) => b.length - a.length).map(escapePattern).join("|") + ")(?![a-zA-Z])", "g");
+  function tr(s) {
+    if (settings.language === "en" || !s) return s;
+    const te = settings.language === "te";
+    return s.replace(/(\d+) of (\d+) programs?/g, te ? "$2 ప్రోగ్రామ్‌లలో $1" : "$2 में से $1 कार्यक्रम")
+      .replace(/There are no (.+?) programs in this demo directory\./g, te ? "ఈ జాబితాలో $1 లేదు." : "इस सूची में $1 उपलब्ध नहीं है।")
+      .replace(/No (.+?) program lists (.+?)(?: together)?\./g, te ? "$1 కోసం $2 అందుబాటులో లేవు." : "$1 में $2 उपलब्ध नहीं हैं।")
+      .replace(/(\d+) in, (\d+) out/g, te ? "ఇన్‌పుట్ $1, ఫలితం $2" : "इनपुट $1, परिणाम $2")
+      .replace(/ in (?=[A-Z])/g, " · ")
+      .replace(phrase, key => labels[key]?.[te ? 0 : 1] ?? key);
+  }
+  const original = new WeakMap();
+  function localize(container) {
+    if (settings.language === "en" && !original.has(container)) return;
+    original.set(container, true);
+    const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT);
+    for (let node; (node = walker.nextNode());) {
+      if (!node.data.trim() || node.parentElement.matches("script,style,noscript")) continue;
+      if (!original.has(node)) original.set(node, node.data);
+      const translated = tr(original.get(node));
+      if (translated !== node.data) node.data = translated;
+    }
+    for (const el of container.querySelectorAll("[aria-label],[placeholder]")) {
+      for (const attr of ["aria-label","placeholder"]) {
+        if (!el.hasAttribute(attr) || (el === query && attr === "placeholder")) continue;
+        const key = el.getAttributeNode(attr);
+        if (!original.has(key)) original.set(key, key.value);
+        key.value = tr(original.get(key));
+      }
+    }
+  }
+
+  // Keep preferences and structured searches separate from existing bookmarks.
+  const guest = byId("guest");
+  const root = document.documentElement;
+  const deviceDark = window.matchMedia("(prefers-color-scheme: dark)");
+  const settingsKey = "sports-finder:settings-v1";
+  const recentKey = "sports-finder:recent-v1";
+  const defaults = { theme: "system", language: "en", large: false, reduced: false, remember: true };
+  function readLocal(key) {
+    try { return JSON.parse(localStorage.getItem(key)); }
+    catch { persistent = false; return null; }
+  }
+  function saveLocal(key, value) {
+    try {
+      if (value === null) localStorage.removeItem(key);
+      else localStorage.setItem(key, JSON.stringify(value));
+      return true;
+    } catch { persistent = false; return false; }
+  }
+  const stored = readLocal(settingsKey);
+  let settings = { ...defaults };
+  if (["light", "dark", "system"].includes(stored?.theme)) settings.theme = stored.theme;
+  if (["en", "te", "hi"].includes(stored?.language)) settings.language = stored.language;
+  for (const key of ["large", "reduced", "remember"]) {
+    if (typeof stored?.[key] === "boolean") settings[key] = stored[key];
+  }
+
+  function cleanSearch(item) {
+    if (!item || !Array.isArray(item.sports) || !Array.isArray(item.access) ||
+        !item.sports.every(s => typeof s === "string" && s.length <= 30) ||
+        !item.access.every(a => Object.hasOwn(ACCESS, a)) ||
+        !["", ...AREAS].includes(item.area) || !["", "morning", "afternoon", "evening"].includes(item.timing) ||
+        !(item.budget === null || (Number.isFinite(item.budget) && item.budget >= 0 && item.budget <= Number.MAX_SAFE_INTEGER))) return null;
+    const { prefs } = interpret(item.sports.join(" or "), { area: item.area, timing: item.timing,
+      budget: item.budget, access: item.access });
+    return JSON.stringify(prefs.sports) === JSON.stringify(item.sports) && describe(prefs).length ? prefs : null;
+  }
+  const historyData = readLocal(recentKey);
+  let recent = Array.isArray(historyData) ? historyData.slice(0, 10).map(cleanSearch).filter(Boolean) : [];
+  function rememberSearch() {
+    if (!settings.remember || !run?.summary.length) return;
+    const prefs = run.prefs;
+    recent = [prefs, ...recent.filter(item => JSON.stringify(item) !== JSON.stringify(prefs))].slice(0, 10);
+    saveLocal(recentKey, recent);
+    updateGuest();
+  }
+  function restoreSearch(prefs) {
+    filters.reset();
+    const single = prefs.sports.length === 1 && SPORTS.includes(prefs.sports[0]);
+    byId("sportField").value = single ? prefs.sports[0] : "";
+    query.value = single ? "" : prefs.sports.join(" or ");
+    byId("area").value = prefs.area;
+    byId("timing").value = prefs.timing;
+    if (prefs.budget !== null && (!Number.isInteger(prefs.budget) || prefs.budget > 9999999)) {
+      query.value = (query.value + " ₹" + prefs.budget).trim();
+    } else byId("budget").value = prefs.budget ?? "";
+    for (const box of filters.querySelectorAll("input[type=checkbox]")) box.checked = prefs.access.includes(box.value);
+    popup.close();
+    guest.close();
+    refresh();
+    rememberSearch();
+    goToResults();
+  }
+  function updateGuest() {
+    byId("totalSaved").textContent = saved.size;
+    byId("totalRecent").textContent = recent.length;
+    byId("device").textContent = tr(persistent ? "On this browser only" : "Changes may only last until you close this page.");
+  }
+  function applyTheme() {
+    root.dataset.theme = settings.theme === "system" ? (deviceDark.matches ? "dark" : "light") : settings.theme;
+  }
+  deviceDark.addEventListener("change", applyTheme);
+  function applySettings() {
+    const languageChanged = root.lang !== settings.language;
+    root.lang = settings.language;
+    root.dataset.large = settings.large;
+    root.dataset.reduced = settings.reduced;
+    applyTheme();
+    byId("language").value = settings.language;
+    for (const input of guest.querySelectorAll("input[name=theme]")) input.checked = input.value === settings.theme;
+    for (const key of ["large", "reduced", "remember"]) byId(key).checked = settings[key];
+    if (languageChanged) localize(document.body);
+    hint();
+    updateGuest();
+  }
+  byId("profile").onclick = () => {
+    byId("settingsStatus").textContent = "";
+    updateGuest();
+    guest.showModal();
+    guest.scrollTop = 0;
+  };
+  byId("closeGuest").onclick = () => guest.close();
+  guest.addEventListener("click", event => {
+    if (event.target !== guest) return;
+    const r = guest.getBoundingClientRect();
+    if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) guest.close();
+  });
+  guest.addEventListener("change", event => {
+    const element = event.target;
+    if (element.name === "theme") settings.theme = element.value;
+    else if (element.id === "language") settings.language = element.value;
+    else if (["large", "reduced", "remember"].includes(element.id)) settings[element.id] = element.checked;
+    else return;
+    saveLocal(settingsKey, settings);
+    applySettings();
+    byId("settingsStatus").textContent = "";
+  });
+  byId("defaults").onclick = () => {
+    settings = { ...defaults };
+    const ok = saveLocal(settingsKey, null);
+    applySettings();
+    byId("settingsStatus").textContent = tr(ok ? "Settings reset." : "Browser storage is unavailable.");
+  };
+  byId("bookmarks").onclick = savedList;
+  byId("recent").onclick = () => {
+    show("Search history", recent.length ? recent.map((item, index) =>
+      '<button class="historyRow" data-restore="' + index + '"><span>' + describe(item).join(" · ") +
+      '</span>' + icon("arrow") + '</button>').join("") +
+      '<button class="danger" id="clearHistory">Clear history</button>' :
+      '<p>Submit a search or choose an example to see it here.</p>');
+  };
+  function confirmRemoval(all) {
+    show(all ? "Clear guest data?" : "Clear history?", "<p>" +
+      (all ? "Remove saved programs, searches and settings from this browser?" : "Remove all recent searches from this browser?") +
+      '</p><div class="manage"><button class="link" id="cancelRemoval">Cancel</button>' +
+      '<button class="danger" data-remove="' + (all ? "all" : "history") + '">' +
+      (all ? "Clear guest data" : "Clear history") + '</button></div>');
+    byId("close").focus();
+  }
+  byId("forget").onclick = () => confirmRemoval(true);
+  popup.addEventListener("click", event => {
+    const btn = event.target.closest("button");
+    if (!btn) return;
+    if (btn.id === "clearHistory") confirmRemoval(false);
+    if (btn.id === "cancelRemoval") popup.close();
+    if (btn.hasAttribute("data-restore")) restoreSearch(recent[btn.dataset.restore]);
+    if (btn.hasAttribute("data-remove")) {
+      const all = btn.dataset.remove === "all";
+      let ok = saveLocal(recentKey, null);
+      recent = [];
+      if (all) {
+        settings = { ...defaults };
+        saved.clear();
+        ok = saveLocal(storeKey, null) && ok;
+        ok = saveLocal(settingsKey, null) && ok;
+        updateSaved();
+        reset();
+      }
+      popup.close();
+      applySettings();
+      byId("settingsStatus").textContent = tr(!ok ? "Browser storage is unavailable." :
+        all ? "Guest data cleared." : "History cleared.");
+    }
+  });
+
   const fee = v => v.fee === 0 ? "Free" : money(v.fee);
   const slots = v => v.slots.map(titleCase).join(" &amp; ");
   function saveButton(v) {
@@ -559,6 +1025,10 @@ function setupFinder() {
   }
 
   function refresh() {
+    renderResults();
+    localize(byId("results"));
+  }
+  function renderResults() {
     run = null;
     for (const id of ["intent", "feedback", "count", "cards", "entries", "calls"]) {
       byId(id).replaceChildren();
@@ -607,6 +1077,7 @@ function setupFinder() {
   function show(title, content) {
     byId("dialogTitle").textContent = title;
     byId("dialogBody").innerHTML = content;
+    localize(popup);
     if (!popup.open) popup.showModal();
     popup.scrollTop = 0;
   }
@@ -646,6 +1117,7 @@ function setupFinder() {
       '<p>Choose the bookmark on a recommendation to keep its fee, schedule and access details here.</p>');
   }
   function updateSaved() {
+    updateGuest();
     byId("savedCount").textContent = saved.size;
     byId("savedCount").hidden = !saved.size;
     document.querySelectorAll("[data-save]").forEach(btn =>
@@ -677,13 +1149,12 @@ function setupFinder() {
   document.addEventListener("click", event => {
     const btn = event.target.closest("button");
     if (!btn) return;
-    if (btn.hasAttribute("data-detail")) details(run.results[btn.dataset.detail]);
+    if (btn.hasAttribute("data-detail")) { rememberSearch(); details(run.results[btn.dataset.detail]); }
     if (btn.hasAttribute("data-save")) {
       const name = VENUES[btn.dataset.save].name;
       if (saved.has(name)) saved.delete(name);
       else saved.add(name);
-      try { localStorage.setItem(storeKey, JSON.stringify([...saved])); }
-      catch { persistent = false; }
+      saveLocal(storeKey, [...saved]);
       if (popup.open) { savedList(); byId("close").focus(); }
       updateSaved();
       byId("announcement").textContent = name + (saved.has(name) ? " saved." : " removed.");
@@ -700,6 +1171,7 @@ function setupFinder() {
     if (btn.closest(".samples")) {
       query.value = query.value === btn.textContent ? "" : btn.textContent;
       refresh();
+      if (query.value) rememberSearch();
     }
   });
   byId("toggleFilters").onclick = () => {
@@ -716,10 +1188,20 @@ function setupFinder() {
   for (const form of [filters, byId("search")]) form.onsubmit = e => {
     e.preventDefault();
     refresh();
+    rememberSearch();
     goToResults();
   };
+  filters.addEventListener("change", rememberSearch);
+  applySettings();
   updateSaved();
   refresh();
+  const intro = byId("intro");
+  if (!settings.reduced && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    intro.hidden = false;
+    intro.addEventListener("animationend", event => {
+      if (event.target === intro) intro.hidden = true;
+    });
+  }
 }
 setupFinder();
 </script>

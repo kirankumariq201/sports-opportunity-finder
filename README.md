@@ -12,6 +12,15 @@ Download the repository, extract it and open `index.html` in a modern browser. K
 
 Vercel deploys the repository root from `main` as a static website. The page loads `data.js` and then `agent.js` using relative paths. The inline UI script runs last.
 
+## Guest profile
+
+The avatar at the right of the header opens guest settings. No account, login or cloud sync is involved. System follows device theme changes. Light and Dark override the device. Larger text enlarges interface text. Reduce motion or the device motion preference skips the 720 ms logo animation. The animation never blocks search.
+
+- English, తెలుగు and हिन्दी are available. Names of programs and areas remain in English. Free text uses a limited list of common sports, times, rupee amounts and access terms in these languages. Use the filters for precise requests. Uncommon phrases and some diagnostic messages may remain in English.
+- History keeps up to ten distinct sets of interpreted preferences, including accessibility requirements. Submit a search, choose a suggestion, commit a filter change or view a score to add one. Typing alone in the search box does not add entries. Choose an entry to rerun it with the original constraints.
+- Search history, saved venue names and settings use this browser’s local storage. Anyone sharing that browser profile can see them. Turn off **Remember searches** to pause new entries, or open **History → Clear history** to delete existing ones. With storage disabled, changes may only last until the page closes.
+- **Reset settings** restores the defaults including history recording while keeping existing lists. **Clear guest data** asks for confirmation, then removes the three app keys, clears the form and restores defaults. Other sites and unrelated storage keys are untouched.
+
 ## Try the agent
 
 1. Enter **Badminton under ₹1,000 in the evening**. Two programs match.

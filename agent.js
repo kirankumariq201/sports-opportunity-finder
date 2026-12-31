@@ -25,10 +25,32 @@ const accessWords = {
   parking: /\b(?:car\s*)?parking\b/
 };
 
+// A small vocabulary for the translated examples and common local terms.
+// This is deliberately independent of the currently selected interface language.
+const localTerms = {
+  badminton: ["బ్యాడ్మింటన్", "बैडमिंटन"], football: ["ఫుట్‌బాల్", "ఫుట్బాల్", "फ़ुटबॉल", "फुटबॉल"],
+  cricket: ["క్రికెట్", "क्रिकेट"], swimming: ["ఈత", "స్విమ్మింగ్", "तैराकी", "स्विमिंग"],
+  basketball: ["బాస్కెట్‌బాల్", "బాస్కెట్బాల్", "बास्केटबॉल"], tennis: ["టెన్నిస్", "टेनिस"],
+  volleyball: ["వాలీబాల్", "वॉलीबॉल"], "table tennis": ["టేబుల్ టెన్నిస్", "टेबल टेनिस"],
+  morning: ["ఉదయం", "सुबह"], afternoon: ["మధ్యాహ్నం", "दोपहर"], evening: ["సాయంత్రం", "शाम"],
+  wheelchair: ["వీల్‌చైర్", "వీల్ చైర్", "व्हीलचेयर", "व्हीलचेअर"],
+  toilet: ["శౌచాలయం", "शौचालय"], parking: ["పార్కింగ్", "पार्किंग"],
+  budget: ["బడ్జెట్", "बजट"], free: ["ఉచితం", "मुफ़्त", "मुफ्त"],
+  rupees: ["రూపాయలు", "रुपये", "रुपए"], km: ["కి.మీ.", "కి.మీ", "కిలోమీటర్", "కిలోమీటర్లు", "कि.मी.", "किमी", "किलोमीटर"]
+};
+const termMap = new Map(Object.entries(localTerms).flatMap(([key, values]) => values.map(value => [value, key])));
+const termPattern = new RegExp([...termMap.keys()].sort((a,b) => b.length - a.length)
+  .map(term => term.replaceAll(".", "\\.")).join("|"), "gu");
+function normalizeTerms(text) {
+  return text.replace(/[०-९౦-౯]/gu, digit => String(digit.charCodeAt(0) % 16 - 6))
+    .replace(termPattern, term => " " + termMap.get(term) + " ");
+}
+
+
 // A field is overridden only when that field is recognised. Never drop an
 // unrelated accessibility selection just because a different one was typed.
 function interpret(text, form = {}) {
-  const q = text.toLowerCase().replace(/['’]/g, "").replace(/(\d),(?=\d)/g, "$1")
+  const q = normalizeTerms(text).toLowerCase().replace(/['’]/g, "").replace(/(\d),(?=\d)/g, "$1")
     .replace(/\s+/g, " ").trim();
   const rawBudget = String(form.budget ?? "").trim();
   const limit = rawBudget === "" ? null : Number(rawBudget);
