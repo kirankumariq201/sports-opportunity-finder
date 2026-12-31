@@ -4,13 +4,13 @@
 
 A single, rule-based agent that helps a beginner compare sports programs by interests, monthly cost, neighbourhood, schedule and accessibility. The directory covers six sports and six Visakhapatnam areas. The agent searches 30 fictional programs and presents up to three recommendations.
 
-[GitHub Pages demo](https://kirankumariq201.github.io/sports-opportunity-finder/)
+[Live demo on Vercel](https://sports-opportunity-finder.vercel.app/)
 
 ## Run it
 
 Download the repository, extract it and open `index.html` in a modern browser. Keep both JavaScript files beside the HTML file. No package installation, API key, backend, framework or build step is needed. To serve it locally, run `python -m http.server 8000` from the project folder and open <http://localhost:8000/>.
 
-For GitHub Pages, open **Settings → Pages → Build and deployment**, select **Deploy from a branch**, choose **main** and **/ (root)**, and save. Wait for **pages build and deployment** under Actions to finish.
+Vercel deploys the repository root from `main` as a static website. The page loads `data.js` and then `agent.js` using relative paths. The inline UI script runs last.
 
 ## Try the agent
 
@@ -23,9 +23,9 @@ For GitHub Pages, open **Settings → Pages → Build and deployment**, select *
 
 | File | Responsibility |
 | --- | --- |
-| `index.html` | Responsive interface, native form controls, dialogs, embedded artwork, styles and fonts |
+| `index.html` | Responsive interface, UI events, forms, dialogs, artwork, styles and fonts |
 | `data.js` | Structured catalog with monthly INR fees, distance from town centre, days, time slots, beginner status and access tags |
-| `agent.js` | Interpretation, action selection, filtering, ranking, explanations, log and UI events |
+| `agent.js` | Interpretation, action selection, filtering, ranking, explanations and execution log |
 | `README.md` | Setup, decisions, test examples and limitations |
 
 **Interpret.** The agent reads the form, then applies recognised English keywords. Sport, area, time and budget in text take precedence for those fields. Multiple sports in text mean any of those sports. Access keywords turn on the corresponding requirements without dropping other checked needs. Negated access phrases leave the checkbox in control. Review the interpreted criteria above the cards, or choose **Use filters only** to remove the text.
@@ -61,11 +61,14 @@ These are the observed results of running the recommendation functions. Reset be
 | Over budget | Badminton up to ₹500 | Cap raised to ₹625. Shuttle Grove is flagged ₹50 over budget |
 | Incompatible needs | Cricket with all three access needs | No recommendation. The required combination is unavailable |
 | Zero budget | Free, any sport | Palm Street Hoops and Harbour United |
+| Distance alone | Under 5 km | No budget cap. 30 eligible and a distance notice |
+| Distance with price | Swimming under 5.5 km, budget ₹800 | ₹800 cap. Blue Lane Pool and Dolphin Swim School |
 
 ## Data sources and limitations
 
 - The 30 records were created specifically for this demonstration. Visakhapatnam area names provide context. Venues, schedules, distances, access features and fees are synthetic. No personal data, real facility records or external data feeds are used.
 - The sports photography and banner are AI-generated illustrations. They do not depict verified venues. DM Sans is embedded under the SIL Open Font License 1.1, included in the HTML.
 - The interpreter uses keyword rules. It handles common phrasing and aliases, with limited negation support. It can miss typos, unsupported sports, complex requests or unrecognised needs. Use the structured fields for precision.
-- One area and one time period are supported per search. Days are shown for comparison. Listed slots apply on every listed day. Distance is measured from a fictional town-centre reference point, independent of the user's location.
+- One area and one time period are supported per search. Days are shown for comparison. Listed slots apply on every listed day.
+- **Distance filtering is unavailable.** Distance from town centre affects suitability ranking only. A phrase like “under 5 km” leaves the monthly budget unchanged. The app shows a notice and can still recommend programs beyond that radius. It does not track the user’s location.
 - Wheelchair access is a catalog tag. It does not certify access to specific equipment or a pool. Real-world use would require verified facilities, current schedules and more detailed accessibility information.

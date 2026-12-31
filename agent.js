@@ -30,9 +30,11 @@ const accessWords = {
 function interpret(text, form = {}) {
   const q = text.toLowerCase().replace(/['’]/g, "").replace(/(\d),(?=\d)/g, "$1")
     .replace(/\s+/g, " ").trim();
+  const rawBudget = String(form.budget ?? "").trim();
+  const limit = rawBudget === "" ? null : Number(rawBudget);
   const prefs = {
     sports: [...(form.sports || [])],
-    budget: form.budget == null || form.budget === "" ? null : Number(form.budget),
+    budget: Number.isFinite(limit) && limit >= 0 ? limit : null,
     area: form.area || "", timing: form.timing || "", access: [...(form.access || [])]
   };
   const notes = [], parsed = [];
@@ -59,13 +61,22 @@ function interpret(text, form = {}) {
     parsed.push("sport");
   }
 
-  const amount = q.match(/(?:₹|\brs\.?|\binr|\bbudget(?: of| is)?|\bunder|\bbelow|\bup to|\bupto|\bwithin|\bmax(?:imum)?|\bless than|\bno more than)\s*[:=]?\s*(?:₹|rs\.?|inr)?\s*(\d+(?:\.\d+)?)\s*(k\b)?/)
-    || q.match(/\b(\d+(?:\.\d+)?)\s*(k)?\s*(?:rupees?|rs\.?|inr|₹|\/month|per month|monthly|max\b)/)
-    || q.match(/^\s*(\d+(?:\.\d+)?)\s*(k)?\s*$/)
-    || q.match(/\b(\d{3,7}|\d+(?:\.\d+)?(?=k\b))\s*(k)?\b(?!\s*(?:km|metres?|meters?|am|pm)\b)/);
+  // Mask complete measurements before every money pattern, including bare amounts.
+  // The separator prevents an adjacent amount from joining the distance.
+  const priceText = q.replace(/(?:\d+(?:\.\d+)?|\.\d+)\s*[-–]?\s*(?:kms?|kilomet(?:res?|ers?)|m|metres?|meters?|miles?|mi)\b/g, " | ");
+  if (priceText !== q) {
+    notes.push("Distance from town centre affects ranking only. No distance limit was applied.");
+  }
+  const amount = priceText.match(/(?:₹|\brs\.?|\binr|\bbudget\b(?: of| is)?|\bunder\b|\bbelow\b|\bup\s*to\b|\bwithin\b|\bmax(?:imum)?\b|\bless than\b|\bno more than\b)\s*[:=]?\s*(?:₹|rs\.?|inr)?\s*(\d+(?:\.\d+)?)\s*(k\b)?/)
+    || priceText.match(/\b(\d+(?:\.\d+)?)\s*(k)?\s*(?:rupees?|rs\.?|inr|₹|\/month|per month|monthly|max\b)/)
+    || priceText.match(/^\s*(\d+(?:\.\d+)?)\s*(k)?\s*$/)
+    || priceText.match(/\b(\d{3,7}|\d+(?:\.\d+)?(?=k\b))\s*(k)?\b(?!\s*(?:am|pm)\b)/);
   if (amount) {
-    prefs.budget = Number(amount[1]) * (amount[2] ? 1000 : 1);
-    parsed.push("budget");
+    const value = Number(amount[1]) * (amount[2] ? 1000 : 1);
+    if (Number.isFinite(value) && value <= Number.MAX_SAFE_INTEGER) {
+      prefs.budget = value;
+      parsed.push("budget");
+    } else notes.push("The amount was too large. Your budget field was kept.");
   } else if (/\bfree\b(?![ -](?:parking|access|toilet))/.test(q.replace(/\bstep[ -]free\b/g, ""))) {
     prefs.budget = 0;
     parsed.push("budget");
@@ -163,8 +174,11 @@ function recommend(text, form, data = VENUES) {
   const record = (tool, input, output, reason) => log.push({ tool, input, output, reason, time: new Date() });
   const { prefs, parsed, notes } = interpret(text, form);
   const summary = describe(prefs);
-  record("Interpret", 1, 1, (parsed.length ? "Text applied. " : "") +
-    (summary.join(" · ") || "No restrictions. All programs are eligible."));
+  record("Interpret", 1, 1, [
+    parsed.length ? "Text applied." : "",
+    summary.join(" · ") || "No restrictions. All programs are eligible.",
+    ...notes
+  ].filter(Boolean).join(" "));
   let current = { ...prefs };
   let matches = filterDirectory(current, data);
   const exactCount = matches.length;
@@ -193,237 +207,7 @@ function recommend(text, form, data = VENUES) {
       "Scored cost, distance, beginner support and area against the original preferences.");
   } else {
     emptyReason = explainEmpty(prefs, data);
-    record("Explain result", 0, 0, emptyReason);
+    record("Explain result", data.length, 0, emptyReason);
   }
   return { prefs, summary, notes, parsed, log, exactCount, count: matches.length, relaxed, results, emptyReason };
-}
-
-// Browser interface. Input text is never inserted into HTML or sent anywhere.
-if (typeof document !== "undefined") setupFinder();
-
-function setupFinder() {
-  const byId = id => document.getElementById(id);
-  const icon = id => '<svg class="ic" aria-hidden="true"><use href="#' + id + '"/></svg>';
-  const row = (type, text, cls = "") => '<div class="meta ' + cls + '">' + icon(type) + '<span>' + text + '</span></div>';
-  const warning = (message, cls = "") => '<div class="notice ' + cls + '">' + icon("info") + '<div>' + message + '</div></div>';
-  const positions = {
-    Badminton: "0% 0%", Football: "50% 0%", Swimming: "100% 0%",
-    Basketball: "0% 100%", Cricket: "50% 100%", Tennis: "100% 100%"
-  };
-  const query = byId("query");
-  const fullHint = query.placeholder;
-  const narrow = window.matchMedia("(max-width: 920px)");
-  function hint() {
-    query.placeholder = narrow.matches ? "Try “Badminton under ₹1,000”" : fullHint;
-  }
-  hint();
-  narrow.addEventListener("change", hint);
-  const filters = byId("filters");
-  const popup = byId("popup");
-  const saved = new Set();
-  const storeKey = "sports-finder:saved-v1";
-  let persistent = true;
-  let run;
-  try {
-    const stored = JSON.parse(localStorage.getItem(storeKey) || "[]");
-    for (const name of stored) if (VENUES.some(v => v.name === name)) saved.add(name);
-  } catch { persistent = false; }
-
-  for (const sport of SPORTS) byId("sportField").add(new Option(sport, sport));
-  for (const area of AREAS) byId("area").add(new Option(area, area));
-  const fee = v => v.fee === 0 ? "Free" : money(v.fee);
-  const slots = v => v.slots.map(titleCase).join(" &amp; ");
-  function saveButton(v) {
-    const active = saved.has(v.name);
-    return '<button class="save" data-save="' + VENUES.findIndex(item => item.name === v.name) +
-      '" aria-label="Save ' + v.name + '" aria-pressed="' + active + '">' + icon("heart") + '</button>';
-  }
-
-  function card(v, i) {
-    const needs = run.prefs.access;
-    const reasons = [
-      ...v.differences.map(d => row("info", d, "diff")),
-      ...(v.beginner ? [row("check", "Beginner friendly", "matched")] : []),
-      ...needs.map(a => row("check", ACCESS[a], "matched"))
-    ];
-    if (!reasons.length) reasons.push(row("sport", "Experienced players"));
-    return '<article class="card" aria-label="Rank ' + (i + 1) + ', ' + v.name + '">' +
-      '<div class="picture ' + v.sport.toLowerCase() + '" style="--pos:' + positions[v.sport] + '">' +
-        '<span class="fit">' + icon("target") + v.score + '% match</span>' + saveButton(v) + '</div>' +
-      '<div class="cardBody"><div class="sportLabel">' + v.sport + '</div><h3>' + v.name + '</h3>' +
-      row("pin", v.area + ' &nbsp;·&nbsp; ' + v.km + ' km from centre', "place") +
-      '<div class="schedule">' + row("calendar", v.days) + row("time", slots(v)) + reasons.join("") + '</div>' +
-      '<div class="cardEnd"><div class="price"><strong>' + fee(v) + '</strong>' + (v.fee ? ' /month' : '') +
-      '</div><button class="link" data-detail="' + i + '" aria-label="Why this match for ' + v.name +
-        '">Why this match' + icon("arrow") + '</button></div></div></article>';
-  }
-
-  function updateLog() {
-    byId("calls").textContent = run.log.length + " steps";
-    byId("entries").innerHTML = run.log.map(entry =>
-      '<li><time datetime="' + entry.time.toISOString() + '">' +
-      entry.time.toLocaleTimeString("en-GB", { hour12: false }) + '</time><b>' + entry.tool +
-      '</b><span aria-label="' + entry.input + ' in, ' + entry.output + ' out">' +
-      entry.input + ' → ' + entry.output + '</span><div>' + entry.reason + '</div></li>'
-    ).join("");
-  }
-
-  function refresh() {
-    byId("clear").hidden = !query.value;
-    document.querySelectorAll(".samples button").forEach(btn => {
-      btn.setAttribute("aria-pressed", btn.textContent === query.value ? "true" : "false");
-    });
-    const budget = byId("budget");
-    const invalid = !budget.validity.valid;
-    byId("budgetError").hidden = !invalid;
-    budget.setAttribute("aria-invalid", String(invalid));
-    if (invalid) {
-      byId("heading").textContent = "Check your budget";
-      for (const id of ["intent", "count", "cards", "entries", "calls"]) byId(id).replaceChildren();
-      byId("feedback").innerHTML = warning("Use a non-negative whole amount or leave the budget blank.");
-      byId("announcement").textContent = "Invalid budget. Search paused.";
-      return;
-    }
-    const fields = {
-      sports: byId("sportField").value ? [byId("sportField").value] : [],
-      area: byId("area").value,
-      timing: byId("timing").value,
-      budget: budget.value,
-      access: Array.from(filters.querySelectorAll("input:checked"), el => el.value)
-    };
-    run = recommend(query.value, fields);
-    const { results, count, summary, notes, relaxed, emptyReason, parsed } = run;
-    const alternative = relaxed.length && count;
-    byId("heading").textContent = !count ? "No suitable programs" : alternative ? "Closest alternatives" : "Top recommendations";
-    byId("count").textContent = count ? results.length + " of " + count + (count === 1 ? " program" : " programs") : "";
-    byId("intent").innerHTML = query.value.trim() && summary.length
-      ? "<b>Searching for</b>" + summary.map(s => "<span>" + s + "</span>").join("") +
-        (parsed.length ? '<button id="useFields" class="link">Use filters only</button>' : "") : "";
-    byId("feedback").innerHTML = notes.map(note => warning(note, "neutral")).join("") +
-      (relaxed.length ? warning("<b>No exact matches.</b> Tried " + relaxed.join(" → ") +
-        ". Sport and accessibility stayed fixed.") : "");
-    byId("cards").innerHTML = count ? results.map(card).join("") :
-      '<div class="panel empty"><h3>No match in this directory</h3><p>' + emptyReason +
-      '</p><button class="link" id="startOver">' + icon("back") + 'Start over</button></div>';
-    byId("announcement").textContent = byId("heading").textContent + ". " +
-      (count ? byId("count").textContent + ". " + results.map(v => v.name).join(", ") : emptyReason) +
-      ". " + relaxed.join(". ");
-    updateLog();
-  }
-
-  function show(title, content) {
-    byId("dialogTitle").textContent = title;
-    byId("dialogBody").innerHTML = content;
-    if (!popup.open) popup.showModal();
-    popup.scrollTop = 0;
-  }
-  function details(v) {
-    const prefs = run.prefs, points = v.parts;
-    const lines = [
-      [prefs.budget == null ? "No budget limit" : "Budget of " + money(prefs.budget), points.budget, 35],
-      [v.km + " km from town centre", points.distance, 30],
-      [v.beginner ? "Beginner friendly" : "For experienced players", points.beginner, 20],
-      [prefs.area ? "Preferred area · " + prefs.area : "No area preference", points.area, 15]
-    ];
-    const reasons = [v.sport + " in " + v.area + " · " + fee(v) + (v.fee ? "/month" : ""),
-      v.days + " · " + slots(v)];
-    if (prefs.budget != null && v.fee <= prefs.budget) {
-      reasons.push(v.fee === prefs.budget ? "Exactly on budget" : money(prefs.budget - v.fee) + " below your budget");
-    }
-    if (prefs.timing && v.slots.includes(prefs.timing)) reasons.push(titleCase(prefs.timing) + " slot available");
-    show(v.name, reasons.map(reason => row("check", reason)).join("") +
-      v.differences.map(d => row("info", d, "diff")).join("") +
-      '<h3>Accessibility</h3>' + (v.access.length ? v.access.map(tag =>
-        row("check", ACCESS[tag] + (prefs.access.includes(tag) ? " · Required" : ""), "matched")
-      ).join("") : "<p>No features listed.</p>") +
-      '<h3>Match score</h3><div class="breakdown">' + lines.map(([label, n, max]) =>
-        '<div><span>' + label + '</span><b>' + Number(n.toFixed(2)) + ' / ' + max + '</b></div>'
-      ).join("") + '<div><span>Rounded total</span><span>' + v.score + ' / 100</span></div></div>' +
-      '<p>Scores use the original preferences, including after a wider search. A match score is a ranking aid, not a probability.</p>');
-  }
-  function savedList() {
-    const list = VENUES.filter(v => saved.has(v.name));
-    show("Saved programs", list.length ? list.map(v =>
-      '<div class="savedRow"><div><b>' + v.name + '</b><small>' + v.sport + ' · ' + v.area + ' · ' +
-      fee(v) + (v.fee ? '/month' : '') + '</small><small>' + v.days + ' · ' + slots(v) +
-      '</small><small>' + (v.access.map(a => ACCESS[a]).join(", ") || "No access features listed") +
-      '</small></div>' + saveButton(v) + '</div>').join("") +
-      '<p>' + (persistent ? "Saved on this browser." : "Only saved until this page closes.") +
-      ' Your current search filters do not apply here.</p>' :
-      '<p>Choose the bookmark on a recommendation to keep its fee, schedule and access details here.</p>');
-  }
-  function updateSaved() {
-    byId("savedCount").textContent = saved.size;
-    byId("savedCount").hidden = !saved.size;
-    document.querySelectorAll("[data-save]").forEach(btn =>
-      btn.setAttribute("aria-pressed", String(saved.has(VENUES[btn.dataset.save].name))));
-  }
-  byId("helpBtn").onclick = () => show("How it works",
-    '<p>This demo uses 30 fictional programs in Visakhapatnam. All fees, access features and distances are illustrative.</p>' +
-    '<h3>1. Tell us what matters</h3><p>Use the filters or type a request. Recognised keywords take priority for sport, area, budget and time. Type two sports to allow either one. Access needs add to checked boxes.</p>' +
-    '<h3>2. Check every requirement</h3><p>When nothing fits, the finder tries all areas, then a 25% larger budget, then any time, then no budget cap. It stops at the first success. Sport and access needs stay fixed.</p>' +
-    '<h3>3. Compare the top three</h3><p>Monthly fee contributes up to 35 points, distance from town centre 30, beginner support 20 and preferred area 15. These weights are design choices. Open “Why this match” to check a score.</p>' +
-    '<p>The agent uses local keyword rules. Review the interpreted request above the results. No search text leaves this page.</p>');
-  byId("close").onclick = () => popup.close();
-  popup.addEventListener("click", e => {
-    if (e.target !== popup) return;
-    const box = popup.getBoundingClientRect();
-    if (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom) popup.close();
-  });
-  byId("saved").onclick = savedList;
-  function reset() {
-    query.value = "";
-    filters.reset();
-    refresh();
-  }
-  function goToResults() {
-    byId("results").focus({ preventScroll: true });
-    byId("results").scrollIntoView({ block: "start" });
-  }
-  document.addEventListener("click", event => {
-    const btn = event.target.closest("button");
-    if (!btn) return;
-    if (btn.hasAttribute("data-detail")) details(run.results[btn.dataset.detail]);
-    if (btn.hasAttribute("data-save")) {
-      const name = VENUES[btn.dataset.save].name;
-      if (saved.has(name)) saved.delete(name);
-      else saved.add(name);
-      try { localStorage.setItem(storeKey, JSON.stringify([...saved])); }
-      catch { persistent = false; }
-      if (popup.open) { savedList(); byId("close").focus(); }
-      updateSaved();
-      byId("announcement").textContent = name + (saved.has(name) ? " saved." : " removed.");
-    }
-    if (btn.id === "clear" || btn.id === "useFields") {
-      query.value = "";
-      refresh();
-      query.focus();
-    }
-    if (btn.id === "reset" || btn.id === "startOver") {
-      reset();
-      if (btn.id === "startOver") query.focus();
-    }
-    if (btn.closest(".samples")) {
-      query.value = query.value === btn.textContent ? "" : btn.textContent;
-      refresh();
-    }
-  });
-  byId("toggleFilters").onclick = () => {
-    const open = byId("sidebar").classList.toggle("expanded");
-    byId("toggleFilters").setAttribute("aria-expanded", String(open));
-  };
-  byId("toLog").onclick = () => {
-    byId("trace").open = true;
-    byId("trace").querySelector("summary").focus({ preventScroll: true });
-    byId("trace").scrollIntoView({ block: "start" });
-  };
-  query.addEventListener("input", refresh);
-  filters.addEventListener("input", refresh);
-  for (const form of [filters, byId("search")]) form.onsubmit = e => {
-    e.preventDefault();
-    refresh();
-    goToResults();
-  };
-  updateSaved();
-  refresh();
 }
