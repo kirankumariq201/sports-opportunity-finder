@@ -792,8 +792,8 @@ const sportsIntro = (() => {
     replayTimer = setTimeout(finish, 2650);
   }
   function ready() {
-    if (new URLSearchParams(location.search).get("intro") === "play") replay();
-    else finish();
+    // Start the complete intro after the page is ready, even on fast cached loads.
+    replay();
   }
   try {
     if (JSON.parse(localStorage.getItem("sports-finder:settings-v1"))?.reduced === true)
